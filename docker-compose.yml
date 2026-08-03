@@ -1,14 +1,44 @@
-version: "3.9"
-
 services:
-  frontend:
-    build: ./frontend
+  backend:
+    build: ./backend
     ports:
-      - "3000:3000"
+      - "8001:8001"
+    volumes:
+      - backend-data:/app/storage
     environment:
-      - NEXT_PUBLIC_API_URL=http://localhost:8000
+      - DATABASE_URL=sqlite:///./storage/guru_tech.db
+    networks:
+      - guru-net
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8001/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  chatbot:
+    build: ./chatbot
+    ports:
+      - "8002:8002"
+    environment:
+      - API_GATEWAY_URL=http://api:8000
+      - BACKEND_URL=http://backend:8001
+      - EMBEDDING_MODEL=all-MiniLM-L6-v2
+      - CONFIDENCE_THRESHOLD=0.6
+      - TOP_K=5
+      - CHROMA_PERSIST_DIRECTORY=storage/chroma
+    volumes:
+      - chatbot-data:/app/storage
+    mem_limit: 2g
+    memswap_limit: 2g
     depends_on:
-      - api
+      - backend
+    networks:
+      - guru-net
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8002/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
 
   api:
     build: ./api
@@ -18,30 +48,38 @@ services:
       - FRONTEND_ORIGIN=http://localhost:3000
       - BACKEND_URL=http://backend:8001
       - CHATBOT_URL=http://chatbot:8002
-      - EMAIL_API_KEY=${EMAIL_API_KEY}
-      - EMAIL_API_URL=${EMAIL_API_URL}
-      - EMAIL_FROM=${EMAIL_FROM}
-      - CONTACT_EMAIL_TO=${CONTACT_EMAIL_TO}
+      - SMTP_HOST=${SMTP_HOST:-}
+      - SMTP_PORT=${SMTP_PORT:-587}
+      - SMTP_USERNAME=${SMTP_USERNAME:-}
+      - SMTP_PASSWORD=${SMTP_PASSWORD:-}
+      - SMTP_FROM_ADDRESS=${SMTP_FROM_ADDRESS:-}
+      - SMTP_CUSTOMER_SERVICE_EMAIL=${SMTP_CUSTOMER_SERVICE_EMAIL:-}
     depends_on:
       - backend
       - chatbot
+    networks:
+      - guru-net
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
 
-  backend:
-    build: ./backend
+  frontend:
+    build: ./frontend
     ports:
-      - "8001:8001"
-    volumes:
-      - backend-data:/app/storage
+      - "3000:3000"
     environment:
-      - DATABASE_URL=sqlite:///./storage/guru_tech.db
+      - NEXT_PUBLIC_API_URL=http://localhost:8000
+    depends_on:
+      - api
+    networks:
+      - guru-net
 
-  chatbot:
-    build: ./chatbot
-    ports:
-      - "8002:8002"
-    environment:
-      - OPENAI_API_KEY=${OPENAI_API_KEY}
-      - MODEL_NAME=${MODEL_NAME:-gpt-4o-mini}
+networks:
+  guru-net:
+    driver: bridge
 
 volumes:
   backend-data:
+  chatbot-data:

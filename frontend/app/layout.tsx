@@ -69,11 +69,23 @@ const organizationSchema = {
   foundingDate: "2018",
   description:
     "AI consulting, custom development, and training solutions for government, agriculture, healthcare, and enterprise sectors.",
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "customer service",
+    url: "https://gurutechnology.com.np/contact",
+  },
   address: {
     "@type": "PostalAddress",
     addressLocality: "Kathmandu",
     addressCountry: "NP",
   },
+};
+
+const webSiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Guru Technology",
+  url: "https://gurutechnology.com.np",
 };
 
 export default function RootLayout({
@@ -95,6 +107,7 @@ export default function RootLayout({
           Skip to main content
         </a>
         <JsonLd data={organizationSchema} />
+        <JsonLd data={webSiteSchema} />
         <LenisProvider>{children}</LenisProvider>
         <ChatWidget />
       </body>

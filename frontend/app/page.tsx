@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { createPageMetadata } from "@/lib/metadata";
 import { Navbar } from "@/components/navbar/Navbar";
 import { HeroSection } from "@/components/hero/HeroSection";
 import { ServicesSection } from "@/components/services/ServicesSection";
@@ -11,22 +12,14 @@ import { CTASection } from "@/components/cta/CTASection";
 import { Footer } from "@/components/footer/Footer";
 
 export const metadata: Metadata = {
-  title: "AI Consulting & Custom Development in Nepal",
-  description:
-    "Guru Technology delivers AI consulting, custom development, and training solutions for government, agriculture, healthcare, and enterprise sectors from Kathmandu, Nepal.",
-  openGraph: {
-    title: "AI Consulting & Custom Development in Nepal",
+  ...createPageMetadata({
+    title: "AI & Technology Solutions for Nepal and Beyond",
     description:
-      "Guru Technology delivers AI consulting, custom development, and training solutions for government, agriculture, healthcare, and enterprise sectors from Kathmandu, Nepal.",
-    url: "https://gurutechnology.com.np",
-  },
-  twitter: {
-    title: "AI Consulting & Custom Development in Nepal",
-    description:
-      "Guru Technology delivers AI consulting, custom development, and training solutions for government, agriculture, healthcare, and enterprise sectors from Kathmandu, Nepal.",
-  },
-  alternates: {
-    canonical: "https://gurutechnology.com.np",
+      "Guru Technology delivers end-to-end AI consulting, custom software development, computer vision, IoT, and data analytics solutions across government, agriculture, healthcare, and enterprise sectors.",
+    path: "/",
+  }),
+  title: {
+    absolute: "Guru Technology | AI Solutions & Services",
   },
 };
 

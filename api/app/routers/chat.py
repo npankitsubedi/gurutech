@@ -1,25 +1,16 @@
-import httpx
 from fastapi import APIRouter
-from app.config import settings
-from app.schemas.chat import ChatRequest, ChatResponse
-from app.middleware.error_handler import APIError
+from app.schemas.chat import ChatProxyRequest, ChatResponse
+from app.services.chatbot_client import chatbot_client
 
 router = APIRouter()
 
 
 @router.post("/", response_model=ChatResponse)
-async def chat(data: ChatRequest):
-    try:
-        async with httpx.AsyncClient() as client:
-            response = await client.post(
-                f"{settings.chatbot_url}/chat",
-                json=data.model_dump(),
-                timeout=30.0,
-            )
-            if response.status_code != 200:
-                raise APIError(502, "Chatbot service error")
-            return response.json()
-    except httpx.ConnectError:
-        raise APIError(503, "Chatbot service unavailable")
-    except httpx.TimeoutException:
-        raise APIError(504, "Chatbot service timeout")
+async def chat(data: ChatProxyRequest):
+    """Proxy chat message to the Chatbot service, passing message and history."""
+    result = await chatbot_client.send_message(
+        message=data.message,
+        session_id=data.session_id,
+        history=[msg.model_dump() for msg in data.history],
+    )
+    return result

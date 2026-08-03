@@ -33,4 +33,4 @@ register_error_handlers(app)
 
 @app.get("/health")
 def health_check():
-    return {"status": "ok", "service": "api"}
+    return {"status": "healthy"}

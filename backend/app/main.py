@@ -30,4 +30,5 @@ app.include_router(images.router, prefix="/images", tags=["images"])
 
 @app.get("/health")
 def health_check():
-    return {"status": "ok", "service": "backend"}
+    """Health check endpoint for service monitoring."""
+    return {"status": "healthy"}
