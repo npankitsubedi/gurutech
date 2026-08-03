@@ -1,0 +1,47 @@
+version: "3.9"
+
+services:
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:8000
+    depends_on:
+      - api
+
+  api:
+    build: ./api
+    ports:
+      - "8000:8000"
+    environment:
+      - FRONTEND_ORIGIN=http://localhost:3000
+      - BACKEND_URL=http://backend:8001
+      - CHATBOT_URL=http://chatbot:8002
+      - EMAIL_API_KEY=${EMAIL_API_KEY}
+      - EMAIL_API_URL=${EMAIL_API_URL}
+      - EMAIL_FROM=${EMAIL_FROM}
+      - CONTACT_EMAIL_TO=${CONTACT_EMAIL_TO}
+    depends_on:
+      - backend
+      - chatbot
+
+  backend:
+    build: ./backend
+    ports:
+      - "8001:8001"
+    volumes:
+      - backend-data:/app/storage
+    environment:
+      - DATABASE_URL=sqlite:///./storage/guru_tech.db
+
+  chatbot:
+    build: ./chatbot
+    ports:
+      - "8002:8002"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - MODEL_NAME=${MODEL_NAME:-gpt-4o-mini}
+
+volumes:
+  backend-data:

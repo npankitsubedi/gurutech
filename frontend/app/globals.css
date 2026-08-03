@@ -1,0 +1,457 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ============================================================
+   DESIGN TOKEN SYSTEM — Guru Technology
+   All visual values as CSS custom properties consumed by Tailwind v4
+   ============================================================ */
+
+:root {
+  /* === Backgrounds === */
+  --color-bg-deep: #03050C;
+  --color-bg-base: #05080F;
+  --color-bg-raised: #0A0F1A;
+  --color-surface-1: #0D1525;
+  --color-surface-2: #111D2E;
+  --color-surface-3: #162236;
+
+  /* === Borders === */
+  --color-border: #1A2942;
+  --color-border-glow: #1E3A5F;
+
+  /* === Accent Colors === */
+  --color-cyan: #00C8FF;
+  --color-blue: #0080FF;
+  --color-violet: #7B2FBE;
+  --color-green: #00E57A;
+  --color-amber: #FFB800;
+  --color-red: #FF4444;
+  --color-teal: #00BFA5;
+
+  /* === Text Colors === */
+  --color-text-primary: #F0F6FF;
+  --color-text-secondary: #8BA4C7;
+  --color-text-muted: #4D6A8A;
+  --color-text-accent: #00C8FF;
+
+  /* === Spacing Scale === */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 80px;
+  --space-10: 96px;
+  --space-11: 128px;
+  --space-12: 160px;
+
+  /* === Typography Scale === */
+  --font-display: clamp(56px, 7vw, 96px);
+  --font-h1: clamp(40px, 5vw, 68px);
+  --font-h2: clamp(28px, 3.5vw, 48px);
+  --font-h3: clamp(20px, 2.2vw, 30px);
+  --font-h4: 18px;
+  --font-body-lg: 18px;
+  --font-body: 16px;
+  --font-body-sm: 14px;
+  --font-label: 11px;
+  --font-mono-lg: 16px;
+  --font-mono: 13px;
+  --font-mono-sm: 11px;
+
+  /* === Border Radius === */
+  --r-sm: 4px;
+  --r-md: 8px;
+  --r-lg: 12px;
+  --r-card: 16px;
+  --r-xl: 20px;
+  --r-2xl: 28px;
+  --r-full: 9999px;
+
+  /* === Glow & Shadow Tokens === */
+  --glow-cyan: 0 0 20px rgba(0, 200, 255, 0.25), 0 0 60px rgba(0, 200, 255, 0.10);
+  --glow-blue: 0 0 20px rgba(0, 128, 255, 0.25), 0 0 60px rgba(0, 128, 255, 0.10);
+  --glow-green: 0 0 12px rgba(0, 229, 122, 0.40), 0 0 30px rgba(0, 229, 122, 0.15);
+  --glow-violet: 0 0 20px rgba(123, 47, 190, 0.30);
+  --glow-amber: 0 0 20px rgba(255, 184, 0, 0.30);
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.5), 0 8px 32px rgba(0, 0, 0, 0.35);
+  --shadow-hover: 0 2px 8px rgba(0, 0, 0, 0.5), 0 20px 60px rgba(0, 0, 0, 0.4), 0 0 40px rgba(0, 200, 255, 0.12);
+  --shadow-panel: 0 0 0 1px rgba(0, 200, 255, 0.08), 0 16px 64px rgba(0, 0, 0, 0.5);
+
+  /* === Gradient Tokens === */
+  --gradient-brand: linear-gradient(135deg, #00C8FF 0%, #0080FF 50%, #7B2FBE 100%);
+  --gradient-surface: linear-gradient(160deg, rgba(0, 200, 255, 0.04) 0%, transparent 60%);
+  --gradient-hero-glow: radial-gradient(ellipse at 30% 50%, rgba(0, 200, 255, 0.10) 0%, transparent 65%);
+  --gradient-earth-glow: radial-gradient(ellipse at center, rgba(0, 128, 255, 0.15) 0%, transparent 70%);
+
+  /* === shadcn/ui base tokens (dark mode default) === */
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+/* ============================================================
+   TAILWIND v4 THEME EXTENSION
+   Maps CSS custom properties to Tailwind utility classes
+   ============================================================ */
+
+@theme inline {
+  /* === shadcn/ui mappings (preserved) === */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* === Design System — Background Colors === */
+  --color-bg-deep: var(--color-bg-deep);
+  --color-bg-base: var(--color-bg-base);
+  --color-bg-raised: var(--color-bg-raised);
+  --color-surface-1: var(--color-surface-1);
+  --color-surface-2: var(--color-surface-2);
+  --color-surface-3: var(--color-surface-3);
+
+  /* === Design System — Border Colors === */
+  --color-guru-border: var(--color-border);
+  --color-border-glow: var(--color-border-glow);
+
+  /* === Design System — Accent Colors === */
+  --color-cyan: var(--color-cyan);
+  --color-blue: var(--color-blue);
+  --color-violet: var(--color-violet);
+  --color-green: var(--color-green);
+  --color-amber: var(--color-amber);
+  --color-red: var(--color-red);
+  --color-teal: var(--color-teal);
+
+  /* === Design System — Text Colors === */
+  --color-text-primary: var(--color-text-primary);
+  --color-text-secondary: var(--color-text-secondary);
+  --color-text-muted: var(--color-text-muted);
+  --color-text-accent: var(--color-text-accent);
+
+  /* === Design System — Spacing === */
+  --spacing-1: var(--space-1);
+  --spacing-2: var(--space-2);
+  --spacing-3: var(--space-3);
+  --spacing-4: var(--space-4);
+  --spacing-5: var(--space-5);
+  --spacing-6: var(--space-6);
+  --spacing-7: var(--space-7);
+  --spacing-8: var(--space-8);
+  --spacing-9: var(--space-9);
+  --spacing-10: var(--space-10);
+  --spacing-11: var(--space-11);
+  --spacing-12: var(--space-12);
+
+  /* === Design System — Typography (as font-size) === */
+  --text-display: var(--font-display);
+  --text-h1: var(--font-h1);
+  --text-h2: var(--font-h2);
+  --text-h3: var(--font-h3);
+  --text-h4: var(--font-h4);
+  --text-body-lg: var(--font-body-lg);
+  --text-body: var(--font-body);
+  --text-body-sm: var(--font-body-sm);
+  --text-label: var(--font-label);
+  --text-mono-lg: var(--font-mono-lg);
+  --text-mono: var(--font-mono);
+  --text-mono-sm: var(--font-mono-sm);
+
+  /* === Design System — Border Radius === */
+  --radius-r-sm: var(--r-sm);
+  --radius-r-md: var(--r-md);
+  --radius-r-lg: var(--r-lg);
+  --radius-r-card: var(--r-card);
+  --radius-r-xl: var(--r-xl);
+  --radius-r-2xl: var(--r-2xl);
+  --radius-r-full: var(--r-full);
+
+  /* === Design System — Shadows === */
+  --shadow-glow-cyan: var(--glow-cyan);
+  --shadow-glow-blue: var(--glow-blue);
+  --shadow-glow-green: var(--glow-green);
+  --shadow-glow-violet: var(--glow-violet);
+  --shadow-glow-amber: var(--glow-amber);
+  --shadow-card: var(--shadow-card);
+  --shadow-hover: var(--shadow-hover);
+  --shadow-panel: var(--shadow-panel);
+}
+
+/* ============================================================
+   BASE STYLES
+   ============================================================ */
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html,
+  body {
+    overflow-x: hidden;
+  }
+  body {
+    @apply bg-bg-deep text-text-primary;
+    font-family: var(--font-sans);
+    font-size: max(14px, 1rem);
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+/* ============================================================
+   RESPONSIVE SECTION PADDING
+   Default vertical padding for sections inside main.
+   Components with explicit py-[] classes will override these
+   via Tailwind's higher specificity inline utilities.
+   ============================================================ */
+
+main > section {
+  padding-top: 72px;
+  padding-bottom: 72px;
+}
+
+@media (min-width: 640px) {
+  main > section {
+    padding-top: 96px;
+    padding-bottom: 96px;
+  }
+}
+
+@media (min-width: 1024px) {
+  main > section {
+    padding-top: 160px;
+    padding-bottom: 160px;
+  }
+}
+
+/* ============================================================
+   CONTENT MAX-WIDTH CAP (2xl: ≥1536px)
+   Ensures content does not exceed 1280px on ultra-wide screens.
+   ============================================================ */
+
+@media (min-width: 1536px) {
+  main {
+    max-width: 1536px;
+    margin-inline: auto;
+  }
+  main > section > * {
+    max-width: 1280px;
+    margin-inline: auto;
+  }
+}
+
+/* ============================================================
+   TOUCH TARGETS — Mobile / Tablet (<1024px)
+   Ensures all tappable elements meet 44x44px minimum size.
+   ============================================================ */
+
+@media (max-width: 1023px) {
+  button,
+  a,
+  [role="button"],
+  input[type="submit"],
+  input[type="button"] {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* Minimum 8px spacing between adjacent interactive elements */
+  button + button,
+  a + a,
+  button + a,
+  a + button {
+    margin-left: 8px;
+  }
+}
+
+/* ============================================================
+   UTILITY CLASSES
+   ============================================================ */
+
+/* Glassmorphism utilities */
+.glass {
+  backdrop-filter: blur(12px);
+  background: rgba(3, 5, 12, 0.85);
+  border: 1px solid var(--color-border);
+}
+
+.glass-panel {
+  backdrop-filter: blur(12px);
+  background: rgba(13, 21, 37, 0.7);
+  border: 1px solid var(--color-border);
+  border-radius: var(--r-card);
+}
+
+/* Glow effect utilities */
+.glow-cyan {
+  box-shadow: var(--glow-cyan);
+}
+
+.glow-blue {
+  box-shadow: var(--glow-blue);
+}
+
+.glow-green {
+  box-shadow: var(--glow-green);
+}
+
+.glow-violet {
+  box-shadow: var(--glow-violet);
+}
+
+.glow-amber {
+  box-shadow: var(--glow-amber);
+}
+
+/* Pulsing dot animation */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+.pulse-dot {
+  animation: pulse-dot 1.4s ease-in-out infinite;
+}
+
+/* Navbar link underline animation */
+.nav-link {
+  position: relative;
+}
+
+.nav-link-underline {
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background: #00C8FF;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 300ms ease;
+}
+
+.nav-link:hover .nav-link-underline {
+  transform: scaleX(1);
+}
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================================
+   ACCESSIBILITY — Skip link & focus styles
+   ============================================================ */
+
+.skip-to-content {
+  position: absolute;
+  top: -100%;
+  left: 16px;
+  z-index: 9999;
+  padding: 12px 24px;
+  background: var(--color-cyan);
+  color: #000;
+  font-weight: 600;
+  font-size: 14px;
+  border-radius: var(--r-md);
+  text-decoration: none;
+  transition: top 0.2s ease;
+}
+
+.skip-to-content:focus {
+  top: 12px;
+}
+
+/* Focus-visible ring for all interactive elements */
+:focus-visible {
+  outline: 2px solid var(--color-cyan);
+  outline-offset: 2px;
+}
+
+/* Remove outline on mouse click but keep for keyboard */
+:focus:not(:focus-visible) {
+  outline: none;
+}
