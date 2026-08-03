@@ -9,9 +9,11 @@ class Project(Base):
 
     id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()))
     title = Column(String(200), nullable=False)
+    slug = Column(String(200), unique=True, nullable=False)
     description = Column(Text, nullable=False)
     client = Column(String(100), nullable=True)
-    status = Column(String(20), nullable=False, default="active")  # active, completed, archived
-    technologies = Column(String, default="")  # Comma-separated
+    sector = Column(String(100), nullable=True)
+    technologies = Column(Text, default="[]")  # JSON array stored as text
+    images = Column(Text, default="[]")  # JSON array of image IDs stored as text
     created_at = Column(DateTime, server_default=func.now())
-    updated_at = Column(DateTime, onupdate=func.now())
+    updated_at = Column(DateTime, server_default=func.now(), onupdate=func.now())

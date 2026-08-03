@@ -8,7 +8,7 @@ class Review(Base):
     __tablename__ = "reviews"
 
     id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()))
-    client_name = Column(String(100), nullable=False)
+    reviewer_name = Column(String(100), nullable=False)
     company = Column(String(100), nullable=True)
     content = Column(Text, nullable=False)
     rating = Column(Integer, nullable=False)  # 1-5

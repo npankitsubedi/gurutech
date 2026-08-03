@@ -1,29 +1,34 @@
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 from datetime import datetime
 from typing import Optional
 
 
 class ReviewCreate(BaseModel):
-    client_name: str = Field(..., min_length=1, max_length=100)
-    company: Optional[str] = Field(None, max_length=100)
+    """Request schema for creating a review."""
+
+    reviewer_name: str = Field(..., min_length=1, max_length=100)
+    company: Optional[str] = Field(None, max_length=200)
     content: str = Field(..., min_length=1)
-    rating: int = Field(..., ge=1, le=5)
+    rating: int = Field(..., ge=1, le=5, description="Rating from 1 to 5")
 
 
 class ReviewUpdate(BaseModel):
-    client_name: Optional[str] = Field(None, min_length=1, max_length=100)
-    company: Optional[str] = Field(None, max_length=100)
+    """Request schema for updating a review. All fields are optional."""
+
+    reviewer_name: Optional[str] = Field(None, min_length=1, max_length=100)
+    company: Optional[str] = Field(None, max_length=200)
     content: Optional[str] = Field(None, min_length=1)
-    rating: Optional[int] = Field(None, ge=1, le=5)
+    rating: Optional[int] = Field(None, ge=1, le=5, description="Rating from 1 to 5")
 
 
 class ReviewResponse(BaseModel):
-    id: str
-    client_name: str
-    company: Optional[str]
-    content: str
-    rating: int
-    created_at: datetime
+    """Response schema for review data."""
 
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)
+
+    id: str
+    reviewer_name: str
+    company: Optional[str] = None
+    content: str
+    rating: int = Field(..., ge=1, le=5)
+    created_at: datetime

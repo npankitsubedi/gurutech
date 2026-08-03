@@ -9,8 +9,7 @@ class Image(Base):
 
     id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()))
     filename = Column(String(255), nullable=False)
-    original_name = Column(String(255), nullable=False)
     content_type = Column(String(100), nullable=False)
+    file_path = Column(String(500), nullable=False)  # Relative path in storage/images/
     size_bytes = Column(Integer, nullable=False)
-    storage_path = Column(String(500), nullable=False)
-    uploaded_at = Column(DateTime, server_default=func.now())
+    created_at = Column(DateTime, server_default=func.now())
