@@ -11,7 +11,11 @@ def send_email(to: str, subject: str, body: str) -> None:
 
     Raises APIError(500) if the email cannot be sent.
     """
-    if not settings.smtp_host or not settings.smtp_from_address:
+    if (
+        not settings.smtp_host
+        or not settings.smtp_from_address
+        or not settings.smtp_customer_service_email
+    ):
         raise APIError(500, "SMTP service not configured")
 
     msg = MIMEMultipart()

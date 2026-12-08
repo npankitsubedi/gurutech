@@ -65,9 +65,9 @@ export function ServiceCard({
   return (
     <motion.div
       variants={cardVariants}
-      className="group relative flex flex-col rounded-2xl p-6 transition-shadow duration-300 focus-within:shadow-[var(--shadow-hover)] hover:shadow-[var(--shadow-hover)]"
+      className="group relative flex flex-col rounded-[8px] p-6 transition-all duration-300 focus-within:shadow-[var(--shadow-hover)] hover:-translate-y-1 hover:shadow-[var(--shadow-hover)]"
       style={{
-        backgroundColor: "var(--color-surface-1)",
+        background: "linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%)",
         border: "1px solid var(--color-border)",
       }}
       tabIndex={0}
@@ -85,9 +85,9 @@ export function ServiceCard({
     >
       {/* Icon */}
       <div
-        className="flex items-center justify-center w-12 h-12 rounded-lg mb-4"
+        className="flex items-center justify-center w-12 h-12 rounded-[8px] mb-4"
         style={{
-          backgroundColor: "rgba(0, 200, 255, 0.1)",
+          backgroundColor: "rgba(11, 46, 79, 0.08)",
           color: "var(--color-cyan)",
         }}
       >
@@ -167,7 +167,7 @@ function ExpandedContent({
       {/* Methodology */}
       <div className="mb-3">
         <h4
-          className="text-xs font-semibold uppercase tracking-wide mb-1"
+          className="text-xs font-semibold uppercase tracking-[0.12em] mb-1"
           style={{ color: "var(--color-cyan)" }}
         >
           Methodology
@@ -183,7 +183,7 @@ function ExpandedContent({
       {/* Differentiators */}
       <div>
         <h4
-          className="text-xs font-semibold uppercase tracking-wide mb-1"
+          className="text-xs font-semibold uppercase tracking-[0.12em] mb-1"
           style={{ color: "var(--color-cyan)" }}
         >
           What Sets Us Apart

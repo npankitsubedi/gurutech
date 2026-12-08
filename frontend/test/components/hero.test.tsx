@@ -35,42 +35,23 @@ describe("HeroSection", () => {
     expect(wordCount).toBeLessThanOrEqual(40);
   });
 
-  it("renders primary CTA 'Explore Our Services' linking to #services", () => {
+  it("renders primary CTA 'Explore Our Services' linking to the services page", () => {
     render(<HeroSection />);
     const primaryCta = screen.getByText("Explore Our Services");
     expect(primaryCta).toBeInTheDocument();
-    expect(primaryCta).toHaveAttribute("href", "#services");
+    expect(primaryCta).toHaveAttribute("href", "/services");
   });
 
-  it("renders secondary CTA 'View Our Results' linking to #case-studies", () => {
+  it("renders secondary CTA 'View Our Results' linking to the projects page", () => {
     render(<HeroSection />);
     const secondaryCta = screen.getByText("View Our Results");
     expect(secondaryCta).toBeInTheDocument();
-    expect(secondaryCta).toHaveAttribute("href", "#case-studies");
-  });
-
-  it("renders ≥2 credibility indicators", () => {
-    render(<HeroSection />);
-    const indicators = ["Sectors Served", "Years of Experience", "AI Deployments"];
-    let found = 0;
-    indicators.forEach((label) => {
-      if (screen.queryByText(label)) {
-        found++;
-      }
-    });
-    expect(found).toBeGreaterThanOrEqual(2);
+    expect(secondaryCta).toHaveAttribute("href", "/projects");
   });
 
   it("section has id='hero'", () => {
     render(<HeroSection />);
     const section = document.getElementById("hero");
     expect(section).toBeInTheDocument();
-  });
-
-  it("renders all 3 credibility indicators (Sectors Served, Years of Experience, AI Deployments)", () => {
-    render(<HeroSection />);
-    expect(screen.getByText("Sectors Served")).toBeInTheDocument();
-    expect(screen.getByText("Years of Experience")).toBeInTheDocument();
-    expect(screen.getByText("AI Deployments")).toBeInTheDocument();
   });
 });

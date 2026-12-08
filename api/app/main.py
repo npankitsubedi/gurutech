@@ -13,7 +13,7 @@ app = FastAPI(
 # CORS configuration
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[settings.frontend_origin],
+    allow_origins=settings.allowed_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -34,3 +34,12 @@ register_error_handlers(app)
 @app.get("/health")
 def health_check():
     return {"status": "healthy"}
+
+
+@app.get("/")
+def service_info():
+    return {
+        "service": "guru-tech-api",
+        "status": "healthy",
+        "docs": "/docs",
+    }

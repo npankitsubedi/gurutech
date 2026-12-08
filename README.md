@@ -115,6 +115,46 @@ Services become available at:
 - Backend: http://localhost:8001
 - Chatbot: http://localhost:8002
 
+## Vercel deployment
+
+The repository includes Vercel entrypoints for all three FastAPI services. Create
+three Vercel projects with their **Root Directory** set to `api/`, `backend/`,
+and `chatbot/`, respectively, and deploy the `frontend/` directory as a
+fourth project. The frontend project should have:
+
+```text
+NEXT_PUBLIC_BASE_URL=https://your-production-domain
+NEXT_PUBLIC_API_URL=https://your-api-gateway-domain
+```
+
+The API gateway project should have:
+
+```text
+FRONTEND_ORIGIN=https://your-production-domain
+FRONTEND_ORIGINS=https://your-preview-domain.vercel.app
+BACKEND_URL=https://your-backend-domain
+CHATBOT_URL=https://your-chatbot-domain
+SMTP_HOST=smtp.example.com
+SMTP_PORT=587
+SMTP_USERNAME=...
+SMTP_PASSWORD=...
+SMTP_FROM_ADDRESS=noreply@your-domain
+SMTP_CUSTOMER_SERVICE_EMAIL=...
+```
+
+SMTP credentials are read only from Vercel environment variables and must not
+be committed to the repository. Configure them separately for Preview and
+Production environments.
+
+The `api/` gateway is stateless and is suitable for Vercel serverless
+functions. The `backend/` and `chatbot/` entrypoints are included for
+compatibility, but production deployments should use a persistent service for
+them: the content service needs durable database/file storage, while the
+chatbot needs durable ChromaDB storage and enough memory for the embedding
+model. If they are deployed on Vercel, use an external database/object store
+and vector store and treat the local filesystem and in-memory handoff state as
+ephemeral.
+
 ### Option 2: Dev script (all services at once)
 
 ```bash

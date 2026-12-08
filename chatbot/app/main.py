@@ -17,9 +17,10 @@ Requirements: 5.5, 8.7
 import logging
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, Header, HTTPException
 
 from app.knowledge.indexer import reindex
+from app.config import settings
 from app.schemas import ChatRequest, ChatResponse, ReindexResponse
 from app.service import ChatService
 
@@ -112,7 +113,7 @@ async def health_check() -> dict:
 
 
 @app.post("/admin/reindex", response_model=ReindexResponse)
-async def admin_reindex() -> ReindexResponse:
+async def admin_reindex(x_admin_token: str | None = Header(default=None)) -> ReindexResponse:
     """Trigger knowledge base re-indexing.
 
     Re-indexes all source documents: loads content, chunks text,
@@ -127,6 +128,9 @@ async def admin_reindex() -> ReindexResponse:
     Raises:
         HTTPException: 500 if re-indexing fails.
     """
+    if not settings.admin_reindex_token or x_admin_token != settings.admin_reindex_token:
+        raise HTTPException(status_code=401, detail="Valid admin token required")
+
     try:
         logger.info("Starting knowledge base re-indexing...")
         result = reindex()

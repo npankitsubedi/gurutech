@@ -1,4 +1,4 @@
-from pydantic_settings import BaseSettings
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
@@ -16,12 +16,12 @@ class Settings(BaseSettings):
     chatbot_port: int = 8002
     api_gateway_url: str = "http://localhost:8000"
     backend_url: str = "http://localhost:8001"
+    admin_reindex_token: str = ""
 
     # ChromaDB storage
     chroma_persist_directory: str = "storage/chroma"
 
-    class Config:
-        env_file = ".env"
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
 
 settings = Settings()

@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import { AboutSection } from "@/components/about/AboutSection";
 
 vi.mock("framer-motion", async () => {
@@ -55,10 +55,8 @@ describe("AboutSection", () => {
     expect(foundPartners.length).toBeGreaterThanOrEqual(3);
   });
 
-  it("displays partner name as text when logo fails to load", () => {
+  it("displays partner names when no logo asset is configured", () => {
     render(<AboutSection />);
-    const img = screen.getByAltText("ICIMOD logo");
-    fireEvent.error(img);
     expect(screen.getByText("ICIMOD")).toBeInTheDocument();
   });
 

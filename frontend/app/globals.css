@@ -10,32 +10,32 @@
    ============================================================ */
 
 :root {
-  /* === Backgrounds === */
-  --color-bg-deep: #03050C;
-  --color-bg-base: #05080F;
-  --color-bg-raised: #0A0F1A;
-  --color-surface-1: #0D1525;
-  --color-surface-2: #111D2E;
-  --color-surface-3: #162236;
+  /* === Brand palette === */
+  --color-bg-deep: #F5F7FA;
+  --color-bg-base: #FFFFFF;
+  --color-bg-raised: #EEF3F8;
+  --color-surface-1: #FFFFFF;
+  --color-surface-2: #F8FAFC;
+  --color-surface-3: #EEF3F8;
 
   /* === Borders === */
-  --color-border: #1A2942;
-  --color-border-glow: #1E3A5F;
+  --color-border: rgba(11, 46, 79, 0.12);
+  --color-border-glow: rgba(11, 46, 79, 0.18);
 
   /* === Accent Colors === */
-  --color-cyan: #00C8FF;
-  --color-blue: #0080FF;
-  --color-violet: #7B2FBE;
-  --color-green: #00E57A;
-  --color-amber: #FFB800;
-  --color-red: #FF4444;
-  --color-teal: #00BFA5;
+  --color-cyan: #0B2E4F;
+  --color-blue: #0B2E4F;
+  --color-violet: #0B2E4F;
+  --color-green: #1F6A5A;
+  --color-amber: #C7862C;
+  --color-red: #B71D37;
+  --color-teal: #153E66;
 
   /* === Text Colors === */
-  --color-text-primary: #F0F6FF;
-  --color-text-secondary: #8BA4C7;
-  --color-text-muted: #4D6A8A;
-  --color-text-accent: #00C8FF;
+  --color-text-primary: #0B1220;
+  --color-text-secondary: #4F5E76;
+  --color-text-muted: #5D6A80;
+  --color-text-accent: #0B2E4F;
 
   /* === Spacing Scale === */
   --space-1: 4px;
@@ -75,54 +75,54 @@
   --r-full: 9999px;
 
   /* === Glow & Shadow Tokens === */
-  --glow-cyan: 0 0 20px rgba(0, 200, 255, 0.25), 0 0 60px rgba(0, 200, 255, 0.10);
-  --glow-blue: 0 0 20px rgba(0, 128, 255, 0.25), 0 0 60px rgba(0, 128, 255, 0.10);
-  --glow-green: 0 0 12px rgba(0, 229, 122, 0.40), 0 0 30px rgba(0, 229, 122, 0.15);
-  --glow-violet: 0 0 20px rgba(123, 47, 190, 0.30);
-  --glow-amber: 0 0 20px rgba(255, 184, 0, 0.30);
-  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.5), 0 8px 32px rgba(0, 0, 0, 0.35);
-  --shadow-hover: 0 2px 8px rgba(0, 0, 0, 0.5), 0 20px 60px rgba(0, 0, 0, 0.4), 0 0 40px rgba(0, 200, 255, 0.12);
-  --shadow-panel: 0 0 0 1px rgba(0, 200, 255, 0.08), 0 16px 64px rgba(0, 0, 0, 0.5);
+  --glow-cyan: 0 0 14px rgba(11, 46, 79, 0.10);
+  --glow-blue: 0 0 14px rgba(11, 46, 79, 0.10);
+  --glow-green: 0 0 10px rgba(31, 106, 90, 0.10);
+  --glow-violet: 0 0 14px rgba(11, 46, 79, 0.08);
+  --glow-amber: 0 0 12px rgba(199, 134, 44, 0.12);
+  --shadow-card: 0 12px 32px rgba(11, 46, 79, 0.06);
+  --shadow-hover: 0 18px 44px rgba(11, 46, 79, 0.11);
+  --shadow-panel: 0 0 0 1px rgba(11, 46, 79, 0.06), 0 24px 60px rgba(11, 46, 79, 0.10);
 
   /* === Gradient Tokens === */
-  --gradient-brand: linear-gradient(135deg, #00C8FF 0%, #0080FF 50%, #7B2FBE 100%);
-  --gradient-surface: linear-gradient(160deg, rgba(0, 200, 255, 0.04) 0%, transparent 60%);
-  --gradient-hero-glow: radial-gradient(ellipse at 30% 50%, rgba(0, 200, 255, 0.10) 0%, transparent 65%);
-  --gradient-earth-glow: radial-gradient(ellipse at center, rgba(0, 128, 255, 0.15) 0%, transparent 70%);
+  --gradient-brand: linear-gradient(120deg, #0B2E4F 0%, #B71D37 100%);
+  --gradient-surface: linear-gradient(180deg, rgba(11, 46, 79, 0.035) 0%, rgba(255, 255, 255, 0) 100%);
+  --gradient-hero-glow: radial-gradient(ellipse at 18% 18%, rgba(11, 46, 79, 0.10) 0%, transparent 58%), radial-gradient(ellipse at 82% 24%, rgba(183, 29, 55, 0.08) 0%, transparent 54%);
+  --gradient-earth-glow: radial-gradient(ellipse at center, rgba(183, 29, 55, 0.07) 0%, transparent 70%);
 
-  /* === shadcn/ui base tokens (dark mode default) === */
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
+  /* === shadcn/ui base tokens === */
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.16 0.02 255);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.16 0.02 255);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.16 0.02 255);
+  --primary: oklch(0.31 0.07 250);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.96 0.01 250);
+  --secondary-foreground: oklch(0.24 0.04 250);
+  --muted: oklch(0.96 0.01 250);
+  --muted-foreground: oklch(0.48 0.03 250);
+  --accent: oklch(0.96 0.01 250);
+  --accent-foreground: oklch(0.24 0.04 250);
+  --destructive: oklch(0.52 0.2 20);
+  --border: rgba(11, 46, 79, 0.12);
+  --input: rgba(11, 46, 79, 0.18);
+  --ring: oklch(0.42 0.08 250);
+  --chart-1: oklch(0.55 0.16 25);
+  --chart-2: oklch(0.42 0.08 250);
+  --chart-3: oklch(0.58 0.12 150);
+  --chart-4: oklch(0.72 0.12 75);
+  --chart-5: oklch(0.62 0.1 310);
   --radius: 0.625rem;
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --sidebar: oklch(0.98 0.005 250);
+  --sidebar-foreground: oklch(0.16 0.02 255);
+  --sidebar-primary: oklch(0.31 0.07 250);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.95 0.01 250);
+  --sidebar-accent-foreground: oklch(0.24 0.04 250);
+  --sidebar-border: rgba(11, 46, 79, 0.12);
+  --sidebar-ring: oklch(0.42 0.08 250);
 }
 
 /* ============================================================
@@ -201,20 +201,6 @@
   --color-text-muted: var(--color-text-muted);
   --color-text-accent: var(--color-text-accent);
 
-  /* === Design System — Spacing === */
-  --spacing-1: var(--space-1);
-  --spacing-2: var(--space-2);
-  --spacing-3: var(--space-3);
-  --spacing-4: var(--space-4);
-  --spacing-5: var(--space-5);
-  --spacing-6: var(--space-6);
-  --spacing-7: var(--space-7);
-  --spacing-8: var(--space-8);
-  --spacing-9: var(--space-9);
-  --spacing-10: var(--space-10);
-  --spacing-11: var(--space-11);
-  --spacing-12: var(--space-12);
-
   /* === Design System — Typography (as font-size) === */
   --text-display: var(--font-display);
   --text-h1: var(--font-h1);
@@ -260,40 +246,18 @@
   html,
   body {
     overflow-x: hidden;
+    background: #ffffff;
+    color: var(--color-text-primary);
   }
   body {
     @apply bg-bg-deep text-text-primary;
     font-family: var(--font-sans);
     font-size: max(14px, 1rem);
+    letter-spacing: 0;
+    text-rendering: optimizeLegibility;
   }
   html {
     @apply font-sans;
-  }
-}
-
-/* ============================================================
-   RESPONSIVE SECTION PADDING
-   Default vertical padding for sections inside main.
-   Components with explicit py-[] classes will override these
-   via Tailwind's higher specificity inline utilities.
-   ============================================================ */
-
-main > section {
-  padding-top: 72px;
-  padding-bottom: 72px;
-}
-
-@media (min-width: 640px) {
-  main > section {
-    padding-top: 96px;
-    padding-bottom: 96px;
-  }
-}
-
-@media (min-width: 1024px) {
-  main > section {
-    padding-top: 160px;
-    padding-bottom: 160px;
   }
 }
 
@@ -303,10 +267,6 @@ main > section {
    ============================================================ */
 
 @media (min-width: 1536px) {
-  main {
-    max-width: 1536px;
-    margin-inline: auto;
-  }
   main > section > * {
     max-width: 1280px;
     margin-inline: auto;
@@ -397,7 +357,7 @@ main > section {
   bottom: -2px;
   width: 100%;
   height: 1px;
-  background: #00C8FF;
+  background: var(--color-blue);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 300ms ease;
@@ -433,7 +393,7 @@ main > section {
   z-index: 9999;
   padding: 12px 24px;
   background: var(--color-cyan);
-  color: #000;
+  color: #fff;
   font-weight: 600;
   font-size: 14px;
   border-radius: var(--r-md);

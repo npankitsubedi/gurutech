@@ -45,11 +45,19 @@ describe("Footer", () => {
     expect(address.closest("a")).toBeNull();
   });
 
-  it("renders all 5 navigation links (Services, Sectors, Case Studies, About, Contact)", () => {
+  it("renders all current navigation links", () => {
     render(<Footer />);
     const nav = screen.getByRole("navigation", { name: "Footer navigation" });
     const links = nav.querySelectorAll("a");
-    const expectedLabels = ["Services", "Sectors", "Case Studies", "About", "Contact"];
+    const expectedLabels = [
+      "Services",
+      "Sectors",
+      "Projects",
+      "Research",
+      "Insights",
+      "About",
+      "Contact",
+    ];
     const linkTexts = Array.from(links).map((l) => l.textContent);
     expectedLabels.forEach((label) => {
       expect(linkTexts).toContain(label);

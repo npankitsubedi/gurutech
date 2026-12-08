@@ -1,10 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 
 const headline = "Ready to bring AI to your organization?";
 const responseTimeStatement =
-  "Our team responds within 24 hours with a tailored proposal for your needs.";
+  "Share the challenge you are working on and our team will respond with a practical next step, delivery path, and timeline.";
 
 export function CTASection() {
   const prefersReducedMotion = useReducedMotion();
@@ -36,87 +37,71 @@ export function CTASection() {
   return (
     <section
       id="contact"
-      className="relative w-full overflow-hidden py-[var(--space-12)] px-[var(--space-5)]"
+      className="relative w-full overflow-hidden px-4 py-20 sm:px-6 lg:px-8"
       aria-label="Contact Guru Technology"
+      style={{ background: "linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%)" }}
     >
-      {/* Background */}
       <div
-        className="absolute inset-0"
-        style={{ backgroundColor: "var(--color-bg-deep)" }}
-        aria-hidden="true"
-      />
-
-      {/* Radial cyan glow */}
-      <div
-        className="absolute inset-0 pointer-events-none"
+        className="mx-auto max-w-[1200px] rounded-[8px] border px-6 py-14 sm:px-8 lg:px-12"
         style={{
-          background:
-            "radial-gradient(ellipse at 50% 50%, rgba(0,200,255,0.07) 0%, transparent 60%)",
+          background: "linear-gradient(135deg, #0B2E4F 0%, #153E66 58%, #B71D37 100%)",
+          borderColor: "var(--color-border)",
+          boxShadow: "var(--shadow-panel)",
         }}
-        aria-hidden="true"
-      />
-
-      {/* Content */}
-      <motion.div
-        variants={containerVariants}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.3 }}
-        className="relative z-10 flex flex-col items-center text-center max-w-[800px] mx-auto"
       >
-        {/* Headline */}
-        <motion.h2
-          variants={itemVariants}
-          className="text-[var(--font-h2)] font-semibold mb-[var(--space-5)]"
-          style={{ color: "var(--color-text-primary)" }}
-        >
-          {headline}
-        </motion.h2>
-
-        {/* Response-time statement */}
-        <motion.p
-          variants={itemVariants}
-          className="text-[var(--font-body-lg)] leading-relaxed max-w-[600px] mb-[var(--space-7)]"
-          style={{ color: "var(--color-text-secondary)" }}
-        >
-          {responseTimeStatement}
-        </motion.p>
-
-        {/* CTAs */}
         <motion.div
-          variants={itemVariants}
-          className="flex flex-wrap items-center justify-center gap-[var(--space-4)]"
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.3 }}
+          className="relative z-10 flex flex-col items-center text-center max-w-[800px] mx-auto"
         >
-          {/* Primary CTA — filled/solid */}
-          <a
-            href="mailto:gurutechnology.ai@gmail.com"
-            className="inline-flex items-center justify-center font-semibold text-[var(--font-body-sm)] px-[var(--space-6)] py-[var(--space-3)] rounded-[var(--r-md)] transition-all duration-200 hover:scale-[1.02]"
-            style={{
-              backgroundColor: "var(--color-cyan)",
-              color: "var(--color-bg-deep)",
-              minHeight: "44px",
-              minWidth: "44px",
-            }}
+          <motion.h2
+            variants={itemVariants}
+            className="mb-5 text-[clamp(28px,4vw,52px)] font-semibold tracking-[-0.05em]"
+            style={{ color: "#ffffff" }}
           >
-            Start a Conversation
-          </a>
+            {headline}
+          </motion.h2>
 
-          {/* Secondary CTA — outlined/ghost */}
-          <a
-            href="#case-studies"
-            className="inline-flex items-center justify-center font-semibold text-[var(--font-body-sm)] px-[var(--space-6)] py-[var(--space-3)] rounded-[var(--r-md)] border transition-all duration-200 hover:bg-[rgba(0,200,255,0.1)]"
-            style={{
-              borderColor: "var(--color-cyan)",
-              color: "var(--color-cyan)",
-              backgroundColor: "transparent",
-              minHeight: "44px",
-              minWidth: "44px",
-            }}
+          <motion.p
+            variants={itemVariants}
+            className="mb-8 max-w-[600px] text-[18px] leading-relaxed"
+            style={{ color: "rgba(255,255,255,0.78)" }}
           >
-            View Our Work
-          </a>
+            {responseTimeStatement}
+          </motion.p>
+
+          <motion.div
+            variants={itemVariants}
+            className="flex flex-wrap items-center justify-center gap-4"
+          >
+            <a
+              href="mailto:gurutechnology.ai@gmail.com"
+              className="inline-flex min-h-[46px] min-w-[44px] items-center justify-center rounded-full px-6 py-3 text-[14px] font-semibold transition-all duration-200 hover:-translate-y-0.5"
+              style={{
+                background: "#ffffff",
+                color: "var(--color-blue)",
+                boxShadow: "0 10px 30px rgba(11, 46, 79, 0.12)",
+              }}
+            >
+              Start a Conversation
+            </a>
+
+            <Link
+              href="/projects"
+              className="inline-flex min-h-[46px] min-w-[44px] items-center justify-center rounded-full border px-6 py-3 text-[14px] font-semibold transition-all duration-200 hover:-translate-y-0.5"
+              style={{
+                borderColor: "rgba(255,255,255,0.36)",
+                color: "#ffffff",
+                backgroundColor: "rgba(255,255,255,0.08)",
+              }}
+            >
+              View Our Work
+            </Link>
+          </motion.div>
         </motion.div>
-      </motion.div>
+      </div>
     </section>
   );
 }

@@ -37,6 +37,7 @@ export function CaseStudiesSection() {
       id="case-studies"
       aria-label="Case Studies — Proven Results"
       className="px-4 sm:px-6 lg:px-8"
+      style={{ background: "linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%)" }}
     >
       <div className="mx-auto max-w-7xl">
         {/* Section header */}

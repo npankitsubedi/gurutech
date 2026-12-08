@@ -80,11 +80,14 @@ describe("ServicesSection", () => {
     expect(section?.tagName.toLowerCase()).toBe("section");
   });
 
-  it('renders section headline "End-to-End AI Solutions"', () => {
+  it("renders the current section headline", () => {
     render(<ServicesSection />);
 
     expect(
-      screen.getByRole("heading", { name: "End-to-End AI Solutions", level: 2 })
+      screen.getByRole("heading", {
+        name: "End-to-end AI solutions for critical decisions.",
+        level: 2,
+      })
     ).toBeInTheDocument();
   });
 

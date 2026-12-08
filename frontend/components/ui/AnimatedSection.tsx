@@ -1,7 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { useInView } from "@/hooks/useInView";
 
 interface AnimatedSectionProps {
@@ -33,15 +32,7 @@ export function AnimatedSection({
   staggerIndex = 0,
 }: AnimatedSectionProps) {
   const { ref, inView } = useInView({ threshold: 0.12, once: true });
-  const [reducedMotion, setReducedMotion] = useState(false);
-
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReducedMotion(mq.matches);
-    const handler = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
-    mq.addEventListener("change", handler);
-    return () => mq.removeEventListener("change", handler);
-  }, []);
+  const reducedMotion = useReducedMotion();
 
   // Compute initial and animate states based on variant
   const { initial, animate, transition } = getVariantConfig(variant, delay, staggerIndex);

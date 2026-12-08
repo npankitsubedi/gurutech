@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import {
@@ -84,16 +85,20 @@ export function TrustSection() {
                 {internationalPartners.map((partner) => (
                   <div
                     key={partner.name}
-                    className="flex items-center justify-center p-6 rounded-xl min-h-[100px] sm:min-w-[200px] flex-1 sm:max-w-[280px]"
+                    className="flex items-center justify-center p-6 rounded-[8px] min-h-[100px] sm:min-w-[200px] flex-1 sm:max-w-[280px]"
                     style={{
                       backgroundColor: "var(--color-surface-1)",
                       border: "1px solid var(--color-border)",
                     }}
                   >
                     {partner.logoUrl && !failedLogos[partner.name] ? (
-                      <img
+                      <Image
                         src={partner.logoUrl}
                         alt={`${partner.name} logo`}
+                        width={240}
+                        height={96}
+                        unoptimized
+                        loading="lazy"
                         className="max-h-16 max-w-full object-contain"
                         onError={() => handleLogoError(partner.name)}
                       />
@@ -122,16 +127,20 @@ export function TrustSection() {
                 {domesticPartners.map((partner) => (
                   <div
                     key={partner.name}
-                    className="flex items-center justify-center p-4 rounded-lg min-h-[72px] sm:min-w-[160px] flex-1 sm:max-w-[220px]"
+                    className="flex items-center justify-center p-4 rounded-[8px] min-h-[72px] sm:min-w-[160px] flex-1 sm:max-w-[220px]"
                     style={{
                       backgroundColor: "var(--color-surface-1)",
                       border: "1px solid var(--color-border)",
                     }}
                   >
                     {partner.logoUrl && !failedLogos[partner.name] ? (
-                      <img
+                      <Image
                         src={partner.logoUrl}
                         alt={`${partner.name} logo`}
+                        width={200}
+                        height={80}
+                        unoptimized
+                        loading="lazy"
                         className="max-h-10 max-w-full object-contain"
                         onError={() => handleLogoError(partner.name)}
                       />
@@ -161,7 +170,7 @@ export function TrustSection() {
               {testimonials.map((testimonial) => (
                 <div
                   key={testimonial.organization}
-                  className="flex flex-col gap-4 p-6 rounded-xl"
+                  className="flex flex-col gap-4 p-6 rounded-[8px]"
                   style={{
                     backgroundColor: "var(--color-surface-2)",
                     border: "1px solid var(--color-border)",
@@ -223,7 +232,7 @@ export function TrustSection() {
                   {/* Indicator Pill */}
                   <button
                     type="button"
-                    className="flex items-center gap-2 px-4 py-2.5 rounded-full cursor-default transition-colors"
+                    className="flex items-center gap-2 px-4 py-2.5 rounded-[8px] cursor-default transition-colors"
                     style={{
                       backgroundColor:
                         activeTooltip === index

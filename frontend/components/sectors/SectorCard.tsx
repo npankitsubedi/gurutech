@@ -16,7 +16,7 @@ export function SectorCard({ sector }: SectorCardProps) {
 
   return (
     <div
-      className="rounded-xl border overflow-hidden"
+      className="rounded-[8px] border overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-hover)]"
       style={{
         backgroundColor: "var(--color-surface-1)",
         borderColor: "var(--color-border)",
@@ -32,7 +32,7 @@ export function SectorCard({ sector }: SectorCardProps) {
         {/* Status Badge */}
         <div className="flex items-center justify-between mb-3">
           <span
-            className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-medium uppercase tracking-wide"
+            className="inline-flex items-center gap-1.5 rounded-[8px] px-2.5 py-0.5 text-[11px] font-medium uppercase tracking-[0.12em]"
             style={{
               background: isActive
                 ? "rgba(0,229,122,0.1)"
@@ -93,7 +93,7 @@ export function SectorCard({ sector }: SectorCardProps) {
             className="text-xs mt-3"
             style={{ color: "var(--color-text-muted)" }}
           >
-            <span style={{ color: "var(--color-cyan)" }}>●</span>{" "}
+            <span style={{ color: "var(--color-cyan)" }}>-</span>{" "}
             {sector.projects[0].name}
           </p>
         )}

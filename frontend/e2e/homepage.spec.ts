@@ -1,36 +1,37 @@
 import { test, expect } from "@playwright/test";
 
-test.describe("Homepage — All Sections Visible", () => {
-  test("loads with all sections visible", async ({ page }) => {
+test.describe("Homepage — Professional Overview", () => {
+  test("loads with the core landing sections visible", async ({ page }) => {
     await page.goto("/");
     await page.waitForLoadState("networkidle");
 
-    // New sections
     await expect(page.locator("#hero")).toBeVisible();
-    await expect(page.locator("#services")).toBeVisible();
-    await expect(page.locator("#sectors")).toBeVisible();
-    await expect(page.locator("#case-studies")).toBeVisible();
-    await expect(page.locator("#about")).toBeVisible();
     await expect(page.locator("#technology")).toBeVisible();
-    await expect(page.locator("#trust")).toBeVisible();
     await expect(page.locator("#contact")).toBeVisible();
-    await expect(page.locator("footer")).toBeVisible();
+    await expect(page.locator("body > footer")).toBeVisible();
     await expect(page.locator('nav[aria-label="Main navigation"]')).toBeVisible();
   });
 });
 
-test.describe("Navigation — Smooth Scroll", () => {
-  test("clicking nav links scrolls to target sections", async ({ page }) => {
+test.describe("Navigation — Multi Page", () => {
+  test("clicking nav links routes to structured pages", async ({ page }) => {
     await page.goto("/");
     await page.waitForLoadState("networkidle");
 
-    // Click "Services" nav link
-    await page.click('nav[aria-label="Main navigation"] a:has-text("Services")');
-    await page.waitForTimeout(900); // Wait for scroll
+    const desktopServicesLink = page.locator(
+      'nav[aria-label="Main navigation"] a:has-text("Services")'
+    );
+    if (await desktopServicesLink.isVisible()) {
+      await desktopServicesLink.click();
+    } else {
+      await page.getByLabel("Open navigation menu").click();
+      await page.locator('nav[aria-label="Mobile navigation"]').getByRole("link", {
+        name: "Services",
+      }).click();
+    }
 
-    // Services section should be near top of viewport
-    const servicesBox = await page.locator("#services").boundingBox();
-    expect(servicesBox!.y).toBeLessThan(120); // Should be near top (accounting for navbar)
+    await expect(page).toHaveURL(/\/services$/);
+    await expect(page.getByRole("heading", { name: /AI services/i })).toBeVisible();
   });
 });
 
@@ -66,7 +67,8 @@ test.describe("Mobile Menu", () => {
     await expect(mobileNav).toBeVisible();
     await expect(mobileNav.getByText("Services")).toBeVisible();
     await expect(mobileNav.getByText("Sectors")).toBeVisible();
-    await expect(mobileNav.getByText("Case Studies")).toBeVisible();
+    await expect(mobileNav.getByText("Projects")).toBeVisible();
+    await expect(mobileNav.getByText("Insights")).toBeVisible();
     await expect(mobileNav.getByText("About")).toBeVisible();
     await expect(mobileNav.getByText("Contact")).toBeVisible();
   });
@@ -78,12 +80,9 @@ test.describe("Reduced Motion", () => {
     await page.goto("/");
     await page.waitForLoadState("networkidle");
 
-    // All sections should be immediately visible
     await expect(page.locator("#hero")).toBeVisible();
-    await expect(page.locator("#services")).toBeVisible();
-    await expect(page.locator("#sectors")).toBeVisible();
     await expect(page.locator("#contact")).toBeVisible();
-    await expect(page.locator("footer")).toBeVisible();
+    await expect(page.locator("body > footer")).toBeVisible();
   });
 });
 

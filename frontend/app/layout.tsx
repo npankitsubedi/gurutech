@@ -3,6 +3,7 @@ import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
 import { LenisProvider } from "@/components/providers/LenisProvider";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ChatWidget } from "@/components/chatbot/ChatWidget";
+import { BASE_URL } from "@/lib/metadata";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -27,7 +28,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://gurutechnology.com.np"),
+  metadataBase: new URL(BASE_URL),
   title: {
     default: "Guru Technology | AI Solutions & Services",
     template: "%s | Guru Technology",
@@ -37,22 +38,22 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://gurutechnology.com.np",
+    url: BASE_URL,
     siteName: "Guru Technology",
     title: "Guru Technology | AI Solutions & Services",
     description:
       "End-to-end AI consulting, custom development, and training solutions for government, agriculture, healthcare, and enterprise sectors.",
-    images: [{ url: "/og-image.png", width: 1200, height: 630 }],
+    images: [{ url: "/guru-logo.png", width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Guru Technology | AI Solutions & Services",
     description:
       "End-to-end AI consulting, custom development, and training solutions for government, agriculture, healthcare, and enterprise sectors.",
-    images: ["/og-image.png"],
+    images: ["/guru-logo.png"],
   },
   alternates: {
-    canonical: "https://gurutechnology.com.np",
+    canonical: BASE_URL,
   },
   robots: {
     index: true,
@@ -65,14 +66,14 @@ const organizationSchema = {
   "@type": "Organization",
   name: "Guru Technology",
   url: "https://gurutechnology.com.np",
-  logo: "https://gurutechnology.com.np/logo.png",
+  logo: `${BASE_URL}/guru-logo.png`,
   foundingDate: "2018",
   description:
     "AI consulting, custom development, and training solutions for government, agriculture, healthcare, and enterprise sectors.",
   contactPoint: {
     "@type": "ContactPoint",
     contactType: "customer service",
-    url: "https://gurutechnology.com.np/contact",
+    url: `${BASE_URL}/contact`,
   },
   address: {
     "@type": "PostalAddress",
@@ -85,7 +86,7 @@ const webSiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   name: "Guru Technology",
-  url: "https://gurutechnology.com.np",
+  url: BASE_URL,
 };
 
 export default function RootLayout({
@@ -96,7 +97,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`dark ${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} antialiased`}
+      className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} antialiased`}
     >
       <body className={`${inter.className} min-h-full flex flex-col`}>
         {/* Skip to main content link for keyboard navigation */}

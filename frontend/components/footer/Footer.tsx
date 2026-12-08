@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
+import Link from "next/link";
+import { BrandWordmark } from "@/components/brand/BrandWordmark";
 import { companyInfo } from "@/lib/data/about";
 import { navLinks } from "@/lib/data/navigation";
 
@@ -127,13 +129,13 @@ export function Footer() {
               <ul className="space-y-2.5">
                 {navLinks.map((link) => (
                   <li key={link.href}>
-                    <a
+                    <Link
                       href={link.href}
                       className="text-[14px] text-[var(--color-text-muted)] transition-colors duration-200 hover:text-[var(--color-text-primary)]"
                       style={{ fontFamily: "var(--font-inter)" }}
                     >
                       {link.label}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -194,13 +196,8 @@ export function Footer() {
 
           {/* Company Info (desktop only - brand block) */}
           <div className="hidden lg:block">
-            <div className="flex items-center gap-2 mb-3">
-              <span className="font-bold text-[var(--color-text-primary)] text-[18px] tracking-tight">
-                GURU
-              </span>
-              <span className="font-normal text-[var(--color-text-secondary)] text-[18px] tracking-tight">
-                TECHNOLOGY
-              </span>
+            <div className="mb-3">
+              <BrandWordmark muted />
             </div>
             <p
               className="text-[14px] text-[var(--color-text-secondary)] leading-relaxed"

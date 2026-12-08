@@ -8,9 +8,9 @@ vi.mock("@/hooks/useScrollProgress", () => ({
 }));
 
 describe("Navbar", () => {
-  it("renders all 5 navigation links", () => {
+  it("renders all navigation links", () => {
     render(<Navbar />);
-    const expectedLinks = ["Services", "Sectors", "Case Studies", "About", "Contact"];
+    const expectedLinks = ["Services", "Sectors", "Projects", "Insights", "About", "Contact"];
     expectedLinks.forEach((label) => {
       const elements = screen.getAllByText(label);
       expect(elements.length).toBeGreaterThan(0);
@@ -44,23 +44,24 @@ describe("Navbar", () => {
     const mobileMenu = document.getElementById("mobile-menu");
     // Initially hidden
     expect(mobileMenu).toHaveAttribute("aria-hidden", "true");
+    expect(mobileMenu).toHaveAttribute("inert");
 
     const hamburger = screen.getByLabelText("Open navigation menu");
     fireEvent.click(hamburger);
 
     // After click, menu is visible
     expect(mobileMenu).toHaveAttribute("aria-hidden", "false");
+    expect(mobileMenu).not.toHaveAttribute("inert");
   });
 
-  it("clicking a nav link calls preventDefault for smooth scroll", () => {
+  it("clicking a route nav link does not prevent default navigation", () => {
     render(<Navbar />);
-    // Get the first desktop nav link (Services)
     const servicesLinks = screen.getAllByText("Services");
     const desktopLink = servicesLinks[0];
 
     const clickEvent = new MouseEvent("click", { bubbles: true, cancelable: true });
     const prevented = !desktopLink.dispatchEvent(clickEvent);
-    expect(prevented).toBe(true);
+    expect(prevented).toBe(false);
   });
 
   it("has a navigation landmark with correct aria-label", () => {

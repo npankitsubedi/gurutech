@@ -1,6 +1,9 @@
 "use client";
 
 import { useState, useEffect, useRef, useCallback } from "react";
+import Link from "next/link";
+import { X } from "lucide-react";
+import { BrandWordmark } from "@/components/brand/BrandWordmark";
 import { useScrollProgress } from "@/hooks/useScrollProgress";
 import { navLinks } from "@/lib/data/navigation";
 
@@ -114,69 +117,49 @@ export function Navbar() {
 
   const handleLinkClick = useCallback(
     (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-      e.preventDefault();
       setMobileMenuOpen(false);
-      // Small delay to allow menu close animation before scrolling
-      setTimeout(() => {
-        scrollToSection(href);
-      }, 50);
+      if (href.startsWith("#")) {
+        e.preventDefault();
+        setTimeout(() => {
+          scrollToSection(href);
+        }, 50);
+      }
     },
     []
   );
 
-  const handleLogoClick = useCallback((e: React.MouseEvent<HTMLAnchorElement>) => {
-    e.preventDefault();
-    scrollToSection("");
-  }, []);
-
   return (
     <>
       <nav
-        className="fixed top-0 left-0 right-0 z-50 h-[60px] lg:h-[68px]"
+        className="fixed top-0 left-0 right-0 z-50 h-[60px] lg:h-[72px] border-b"
         aria-label="Main navigation"
         style={{
-          background: "rgba(3,5,12,0.85)",
-          backdropFilter: "blur(24px)",
-          WebkitBackdropFilter: "blur(24px)",
+          background: "rgba(255, 255, 255, 0.92)",
+          borderColor: "var(--color-border)",
+          backdropFilter: "blur(20px)",
+          WebkitBackdropFilter: "blur(20px)",
         }}
       >
         <div className="flex items-center justify-between h-full px-4 lg:px-6 max-w-[1536px] mx-auto">
           {/* Logo + Company Name — links to page top */}
-          <a
-            href="#"
-            onClick={handleLogoClick}
-            className="flex items-center gap-2 min-h-[44px] min-w-[44px]"
+          <Link
+            href="/"
+            className="flex max-w-[220px] items-center gap-3 min-h-[44px] min-w-[44px] overflow-hidden"
             aria-label="Guru Technology — go to top of page"
           >
-            <span
-              className="w-2 h-2 rounded-full pulse-dot"
-              style={{ backgroundColor: "var(--color-green)" }}
-              aria-hidden="true"
-            />
-            <span
-              className="font-[var(--font-space-grotesk)] font-bold text-[18px] tracking-tight"
-              style={{ color: "var(--color-text-primary)" }}
-            >
-              GURU
-            </span>
-            <span
-              className="font-[var(--font-space-grotesk)] font-normal text-[18px] tracking-tight"
-              style={{ color: "var(--color-text-secondary)" }}
-            >
-              TECHNOLOGY
-            </span>
-          </a>
+            <BrandWordmark size="md" />
+          </Link>
 
           {/* Desktop Navigation Links — visible on lg+ (≥1024px) */}
           <div className="hidden lg:flex items-center gap-6">
             {navLinks.map((link) => (
-              <a
+              <Link
                 key={link.label}
                 href={link.href}
                 onClick={(e) => handleLinkClick(e, link.href)}
                 className="group relative text-[14px] font-medium transition-colors duration-200"
                 style={{ fontFamily: "var(--font-inter)", color: "var(--color-text-secondary)" }}
-                onMouseEnter={(e) => (e.currentTarget.style.color = "var(--color-text-primary)")}
+                onMouseEnter={(e) => (e.currentTarget.style.color = "var(--color-blue)")}
                 onMouseLeave={(e) => (e.currentTarget.style.color = "var(--color-text-secondary)")}
               >
                 {link.label}
@@ -184,35 +167,35 @@ export function Navbar() {
                   className="absolute left-0 bottom-[-4px] h-[1px] w-0 transition-all duration-300 group-hover:w-full"
                   style={{ backgroundColor: "var(--color-cyan)" }}
                 />
-              </a>
+              </Link>
             ))}
           </div>
 
           {/* Right Side: CTA + Hamburger */}
           <div className="flex items-center gap-3">
             {/* "Get in Touch" CTA — visible on lg+ (≥1024px), min 44×44px */}
-            <a
-              href="#contact"
-              onClick={(e) => handleLinkClick(e, "#contact")}
+            <Link
+              href="/contact"
               className="hidden lg:inline-flex items-center justify-center rounded-[8px] font-medium text-[14px] px-[22px] min-h-[44px] min-w-[44px] transition-colors duration-200 hover:opacity-90"
               style={{
                 fontFamily: "var(--font-inter)",
-                backgroundColor: "var(--color-cyan)",
-                color: "var(--color-bg-deep)",
+                background: "linear-gradient(120deg, var(--color-blue) 0%, var(--color-red) 100%)",
+                color: "#ffffff",
               }}
             >
               Get in Touch
-            </a>
+            </Link>
 
             {/* Hamburger Menu Button — visible below lg (<1024px), 44×44px touch target */}
             <button
               ref={hamburgerRef}
               type="button"
-              className="lg:hidden flex flex-col items-center justify-center w-[44px] h-[44px] gap-[5px] relative z-[60]"
+              className="lg:hidden flex flex-col items-center justify-center w-[44px] h-[44px] gap-[5px] relative z-[60] rounded-[8px] border"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-menu"
+              style={{ borderColor: "var(--color-border)", backgroundColor: "rgba(255,255,255,0.74)" }}
             >
               <span
                 className={`block w-5 h-[2px] transition-all duration-300 ${
@@ -257,8 +240,9 @@ export function Navbar() {
             ? "opacity-100 pointer-events-auto"
             : "opacity-0 pointer-events-none"
         }`}
-        style={{ background: "rgba(3,5,12,0.97)" }}
+        style={{ background: "rgba(255,255,255,0.98)" }}
         aria-hidden={!mobileMenuOpen}
+        inert={!mobileMenuOpen}
         role="dialog"
         aria-modal="true"
         aria-label="Mobile navigation menu"
@@ -271,56 +255,44 @@ export function Navbar() {
           {/* Close Button */}
           <button
             type="button"
-            className="absolute top-4 right-4 w-[44px] h-[44px] flex items-center justify-center"
+            className="absolute top-4 right-4 w-[44px] h-[44px] flex items-center justify-center rounded-[8px] border"
             onClick={() => {
               setMobileMenuOpen(false);
               hamburgerRef.current?.focus();
             }}
             aria-label="Close navigation menu"
+            style={{ borderColor: "var(--color-border)", color: "var(--color-text-primary)" }}
           >
-            <svg
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              strokeWidth="2"
-              strokeLinecap="round"
-              aria-hidden="true"
-              style={{ stroke: "var(--color-text-primary)" }}
-            >
-              <line x1="4" y1="4" x2="20" y2="20" />
-              <line x1="20" y1="4" x2="4" y2="20" />
-            </svg>
+            <X size={22} aria-hidden="true" />
           </button>
 
           {/* Mobile Navigation Links */}
           <nav className="flex flex-col items-center gap-2" aria-label="Mobile navigation">
             {navLinks.map((link) => (
-              <a
+              <Link
                 key={link.label}
                 href={link.href}
-                className="font-[var(--font-jetbrains-mono)] text-[24px] py-[12px] px-[16px] min-h-[44px] flex items-center transition-colors duration-200 outline-none focus-visible:ring-2 rounded"
+                className="text-[24px] font-semibold py-[12px] px-[16px] min-h-[44px] flex items-center transition-colors duration-200 outline-none focus-visible:ring-2 rounded-[8px]"
                 style={{ color: "var(--color-text-primary)" }}
                 onClick={(e) => handleLinkClick(e, link.href)}
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
           </nav>
 
           {/* "Get in Touch" CTA in mobile menu */}
-          <a
-            href="#contact"
+          <Link
+            href="/contact"
             className="mt-10 inline-flex items-center justify-center rounded-[8px] font-medium text-[16px] px-[32px] py-[14px] min-h-[44px] min-w-[44px] transition-colors duration-200 outline-none focus-visible:ring-2"
             style={{
-              fontFamily: "var(--font-jetbrains-mono)",
-              backgroundColor: "var(--color-cyan)",
-              color: "var(--color-bg-deep)",
+              background: "var(--gradient-brand)",
+              color: "#ffffff",
             }}
-            onClick={(e) => handleLinkClick(e, "#contact")}
+            onClick={() => setMobileMenuOpen(false)}
           >
             Get in Touch
-          </a>
+          </Link>
         </div>
       </div>
     </>

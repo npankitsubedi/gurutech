@@ -18,6 +18,7 @@ sys.modules.setdefault("sentence_transformers", MagicMock())
 from fastapi.testclient import TestClient
 
 from app.main import app, get_chat_service
+from app.config import settings
 from app.schemas import ChatResponse
 
 
@@ -26,8 +27,10 @@ def reset_chat_service():
     """Reset the global chat service between tests."""
     import app.main as main_module
     main_module._chat_service = None
+    settings.admin_reindex_token = "test-admin-token"
     yield
     main_module._chat_service = None
+    settings.admin_reindex_token = ""
 
 
 @pytest.fixture
@@ -156,7 +159,7 @@ class TestAdminReindexEndpoint:
         mock_result.chunks_created = 45
         mock_reindex.return_value = mock_result
 
-        response = client.post("/admin/reindex")
+        response = client.post("/admin/reindex", headers={"X-Admin-Token": "test-admin-token"})
 
         assert response.status_code == 200
         data = response.json()
@@ -172,7 +175,7 @@ class TestAdminReindexEndpoint:
         mock_result.chunks_created = 20
         mock_reindex.return_value = mock_result
 
-        response = client.post("/admin/reindex")
+        response = client.post("/admin/reindex", headers={"X-Admin-Token": "test-admin-token"})
 
         assert response.status_code == 200
         data = response.json()
@@ -184,7 +187,7 @@ class TestAdminReindexEndpoint:
     def test_reindex_failure_returns_500(self, mock_reindex, client):
         mock_reindex.side_effect = Exception("ChromaDB connection failed")
 
-        response = client.post("/admin/reindex")
+        response = client.post("/admin/reindex", headers={"X-Admin-Token": "test-admin-token"})
 
         assert response.status_code == 500
         data = response.json()

@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render, screen, fireEvent, within } from "@testing-library/react";
 import { TrustSection } from "@/components/trust/TrustSection";
 
 vi.mock("framer-motion", async () => {
@@ -13,8 +13,8 @@ describe("TrustSection", () => {
     const partnerNames = ["ICIMOD", "FAO Nepal", "Bedkot Municipality", "Kathmandu University"];
     const foundPartners = partnerNames.filter((name) => {
       const img = screen.queryByAltText(`${name} logo`);
-      const text = screen.queryByText(name);
-      return img || text;
+      const text = screen.queryAllByText(name);
+      return img || text.length > 0;
     });
     expect(foundPartners.length).toBeGreaterThanOrEqual(4);
   });
@@ -29,13 +29,13 @@ describe("TrustSection", () => {
     const quotes = screen.getAllByRole("blockquote");
     expect(quotes.length).toBeGreaterThanOrEqual(2);
 
-    // Verify first testimonial has attribution and organization
-    expect(screen.getByText("Program Coordinator")).toBeInTheDocument();
-    expect(screen.getByText("ICIMOD")).toBeInTheDocument();
+    const firstTestimonial = within(quotes[0].parentElement as HTMLElement);
+    expect(firstTestimonial.getByText("Program Coordinator")).toBeInTheDocument();
+    expect(firstTestimonial.getByText("ICIMOD")).toBeInTheDocument();
 
-    // Verify second testimonial
-    expect(screen.getByText("Administrative Officer")).toBeInTheDocument();
-    expect(screen.getByText("FAO Nepal")).toBeInTheDocument();
+    const secondTestimonial = within(quotes[1].parentElement as HTMLElement);
+    expect(secondTestimonial.getByText("Administrative Officer")).toBeInTheDocument();
+    expect(secondTestimonial.getByText("FAO Nepal")).toBeInTheDocument();
   });
 
   it("renders at least 3 trust indicators with labels", () => {

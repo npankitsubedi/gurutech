@@ -1,4 +1,4 @@
-from pydantic_settings import BaseSettings
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
@@ -8,6 +8,7 @@ class Settings(BaseSettings):
 
     # CORS
     frontend_origin: str = "http://localhost:3000"
+    frontend_origins: str = ""
 
     # SMTP settings
     smtp_host: str = ""
@@ -17,8 +18,12 @@ class Settings(BaseSettings):
     smtp_from_address: str = ""
     smtp_customer_service_email: str = ""
 
-    class Config:
-        env_file = ".env"
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+
+    @property
+    def allowed_origins(self) -> list[str]:
+        origins = [self.frontend_origin, *self.frontend_origins.split(",")]
+        return list(dict.fromkeys(origin.strip() for origin in origins if origin.strip()))
 
 
 settings = Settings()

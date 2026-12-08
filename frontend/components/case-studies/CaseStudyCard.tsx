@@ -16,7 +16,7 @@ export function CaseStudyCard({ caseStudy }: CaseStudyCardProps) {
 
   return (
     <article
-      className="rounded-xl border p-5 sm:p-6 flex flex-col gap-4"
+      className="rounded-[8px] border p-5 sm:p-6 flex flex-col gap-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-hover)]"
       style={{
         backgroundColor: "var(--color-surface-1)",
         borderColor: "var(--color-border)",
@@ -31,7 +31,7 @@ export function CaseStudyCard({ caseStudy }: CaseStudyCardProps) {
           {client}
         </h3>
         <span
-          className="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-medium uppercase tracking-wide whitespace-nowrap"
+          className="inline-flex items-center rounded-[8px] px-2.5 py-0.5 text-[11px] font-medium uppercase tracking-[0.12em] whitespace-nowrap"
           style={{
             background: "rgba(0,200,255,0.1)",
             border: "1px solid rgba(0,200,255,0.3)",
@@ -46,7 +46,7 @@ export function CaseStudyCard({ caseStudy }: CaseStudyCardProps) {
       {/* Problem statement */}
       <div>
         <p
-          className="text-xs font-medium uppercase tracking-wide mb-1"
+          className="text-xs font-medium uppercase tracking-[0.12em] mb-1"
           style={{ color: "var(--color-text-muted)" }}
         >
           Challenge
@@ -62,7 +62,7 @@ export function CaseStudyCard({ caseStudy }: CaseStudyCardProps) {
       {/* Solution delivered */}
       <div>
         <p
-          className="text-xs font-medium uppercase tracking-wide mb-1"
+          className="text-xs font-medium uppercase tracking-[0.12em] mb-1"
           style={{ color: "var(--color-text-muted)" }}
         >
           Solution
@@ -77,14 +77,14 @@ export function CaseStudyCard({ caseStudy }: CaseStudyCardProps) {
 
       {/* Quantified outcome */}
       <div
-        className="rounded-lg px-4 py-3 mt-auto"
+        className="rounded-[8px] px-4 py-3 mt-auto"
         style={{
           backgroundColor: "rgba(0,200,255,0.06)",
           border: "1px solid rgba(0,200,255,0.15)",
         }}
       >
         <p
-          className="text-xs font-medium uppercase tracking-wide mb-1"
+          className="text-xs font-medium uppercase tracking-[0.12em] mb-1"
           style={{ color: "var(--color-text-muted)" }}
         >
           Outcome

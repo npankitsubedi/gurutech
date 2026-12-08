@@ -15,27 +15,29 @@ describe("CTASection", () => {
     ).toBeInTheDocument();
   });
 
-  it('primary CTA "Start a Conversation" has filled style (background-color cyan)', () => {
+  it('primary CTA "Start a Conversation" uses the light brand style', () => {
     render(<CTASection />);
-    const primaryCTA = screen.getByText("Start a Conversation");
-    expect(primaryCTA).toHaveStyle({ backgroundColor: "var(--color-cyan)" });
+    const primaryCTA = screen.getByText("Start a Conversation").closest("a");
+    expect(primaryCTA).toHaveStyle({
+      background: "#ffffff",
+      color: "var(--color-blue)",
+    });
   });
 
-  it('secondary CTA "View Our Work" has outlined style (border with cyan, transparent background)', () => {
+  it('secondary CTA "View Our Work" links to the projects page with an outlined style', () => {
     render(<CTASection />);
-    const secondaryCTA = screen.getByText("View Our Work");
-    // The element has inline style with borderColor and transparent background
+    const secondaryCTA = screen.getByText("View Our Work").closest("a");
+    expect(secondaryCTA).toHaveAttribute("href", "/projects");
     const style = secondaryCTA.getAttribute("style") || "";
     expect(style).toContain("border-color");
-    expect(style).toContain("transparent");
-    // Also has a border class from Tailwind
+    expect(style).toContain("rgba(255, 255, 255, 0.08)");
     expect(secondaryCTA.className).toContain("border");
   });
 
   it("renders response-time statement", () => {
     render(<CTASection />);
     expect(
-      screen.getByText(/responds within 24 hours/)
+      screen.getByText(/practical next step, delivery path, and timeline/)
     ).toBeInTheDocument();
   });
 
@@ -45,10 +47,10 @@ describe("CTASection", () => {
     expect(primaryCTA).toHaveAttribute("href", expect.stringContaining("mailto:"));
   });
 
-  it("secondary CTA links to #case-studies", () => {
+  it("secondary CTA links to the projects page", () => {
     render(<CTASection />);
     const secondaryCTA = screen.getByText("View Our Work").closest("a");
-    expect(secondaryCTA).toHaveAttribute("href", "#case-studies");
+    expect(secondaryCTA).toHaveAttribute("href", "/projects");
   });
 
   it("section has id='contact'", () => {

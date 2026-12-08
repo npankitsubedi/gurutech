@@ -2,6 +2,18 @@
 
 import { useState, useEffect, useCallback } from "react";
 
+function getScrollProgress(): number {
+  if (typeof window === "undefined") return 0;
+
+  const scrollY = window.scrollY;
+  const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+
+  if (scrollHeight <= 0) return 0;
+
+  const rawProgress = scrollY / scrollHeight;
+  return Math.min(1, Math.max(0, rawProgress));
+}
+
 /**
  * Hook that returns 0-1 representing scroll progress through the full page.
  * Updates on every requestAnimationFrame tick for smooth tracking.
@@ -9,20 +21,10 @@ import { useState, useEffect, useCallback } from "react";
  * Will integrate with Lenis when the provider is set up.
  */
 export function useScrollProgress(): number {
-  const [progress, setProgress] = useState(0);
+  const [progress, setProgress] = useState(getScrollProgress);
 
   const calculateProgress = useCallback(() => {
-    const scrollY = window.scrollY;
-    const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
-
-    if (scrollHeight <= 0) {
-      setProgress(0);
-      return;
-    }
-
-    const rawProgress = scrollY / scrollHeight;
-    const clampedProgress = Math.min(1, Math.max(0, rawProgress));
-    setProgress(clampedProgress);
+    setProgress(getScrollProgress());
   }, []);
 
   useEffect(() => {
@@ -35,9 +37,6 @@ export function useScrollProgress(): number {
         rafId = null;
       });
     };
-
-    // Calculate initial progress
-    calculateProgress();
 
     window.addEventListener("scroll", onScroll, { passive: true });
 

@@ -37,6 +37,7 @@ export function SectorsSection() {
       id="sectors"
       aria-label="Sectors — Industry Verticals"
       className="px-4 sm:px-6 lg:px-8"
+      style={{ background: "#FFFFFF" }}
     >
       <div className="mx-auto max-w-7xl">
         {/* Section header */}

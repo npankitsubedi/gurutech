@@ -1,4 +1,4 @@
-from pydantic_settings import BaseSettings
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
@@ -6,8 +6,7 @@ class Settings(BaseSettings):
     allowed_image_types: list[str] = ["image/jpeg", "image/png", "image/webp", "image/gif"]
     max_image_size_bytes: int = 10 * 1024 * 1024  # 10 MB
 
-    class Config:
-        env_file = ".env"
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
 
 settings = Settings()

@@ -7,13 +7,24 @@ interface ChatMessage {
   content: string;
 }
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
+const API_BASE = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000').replace(/\/$/, '');
+const SESSION_STORAGE_KEY = 'guru-tech-chat-session';
+
+function getSessionId(): string {
+  if (typeof window === 'undefined') return 'server-session';
+  const existing = window.sessionStorage.getItem(SESSION_STORAGE_KEY);
+  if (existing) return existing;
+  const sessionId = crypto.randomUUID();
+  window.sessionStorage.setItem(SESSION_STORAGE_KEY, sessionId);
+  return sessionId;
+}
 
 export function ChatWidget() {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  const [sessionId] = useState(getSessionId);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -36,6 +47,7 @@ export function ChatWidget() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           message: text,
+          session_id: sessionId,
           history: updatedMessages.slice(-10),
         }),
       });

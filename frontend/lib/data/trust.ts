@@ -18,22 +18,18 @@ export interface TrustPartner {
 export const trustPartners: TrustPartner[] = [
   {
     name: "ICIMOD",
-    logoUrl: "/partners/icimod.png",
     international: true,
   },
   {
     name: "FAO Nepal",
-    logoUrl: "/partners/fao.png",
     international: true,
   },
   {
     name: "Bedkot Municipality",
-    logoUrl: "/partners/bedkot.png",
     international: false,
   },
   {
     name: "Kathmandu University",
-    logoUrl: "/partners/ku.png",
     international: false,
   },
 ];

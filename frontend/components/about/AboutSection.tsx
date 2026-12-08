@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import {
   companyOverview,
@@ -95,7 +96,7 @@ export function AboutSection() {
               {/* Founder Info — Visually distinct element */}
               <motion.div
                 variants={itemVariants}
-                className="rounded-xl p-6"
+                className="rounded-[8px] p-6"
                 style={{
                   backgroundColor: "var(--color-surface-2)",
                   border: "1px solid var(--color-border)",
@@ -120,7 +121,7 @@ export function AboutSection() {
                     {founder.researchDomains.map((domain) => (
                       <span
                         key={domain}
-                        className="inline-block px-3 py-1 rounded-full text-body-sm font-medium"
+                        className="inline-block px-3 py-1 rounded-[8px] text-body-sm font-medium"
                         style={{
                           backgroundColor: "rgba(0, 200, 255, 0.1)",
                           color: "var(--color-cyan)",
@@ -156,9 +157,13 @@ export function AboutSection() {
                       }}
                     >
                       {partner.logoUrl && !failedLogos[partner.name] ? (
-                        <img
+                        <Image
                           src={partner.logoUrl}
                           alt={`${partner.name} logo`}
+                          width={240}
+                          height={96}
+                          unoptimized
+                          loading="lazy"
                           className="max-h-12 max-w-full object-contain"
                           onError={() => handleLogoError(partner.name)}
                         />
@@ -185,7 +190,7 @@ export function AboutSection() {
             {credibilityMetrics.map((metric) => (
               <div
                 key={metric.label}
-                className="flex flex-col items-center text-center p-5 rounded-xl"
+                className="flex flex-col items-center text-center p-5 rounded-[8px]"
                 style={{
                   backgroundColor: "var(--color-surface-1)",
                   border: "1px solid var(--color-border)",

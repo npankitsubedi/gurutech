@@ -36,33 +36,33 @@ export function ServicesSection() {
       id="services"
       aria-label="Services"
       className="relative px-4 sm:px-6 lg:px-8"
-      style={{ backgroundColor: "var(--color-bg-base)" }}
+      style={{ background: "linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%)" }}
     >
       <div
         ref={ref as React.RefObject<HTMLDivElement>}
-        className="mx-auto max-w-[1280px]"
+        className="mx-auto max-w-[1200px]"
       >
         {/* Section Header */}
         <motion.div
           variants={headlineVariants}
           initial="hidden"
           animate={inView ? "visible" : "hidden"}
-          className="text-center mb-12 lg:mb-16"
+          className="mx-auto mb-12 max-w-3xl text-center lg:mb-16"
         >
           <span
-            className="text-[11px] uppercase tracking-[0.14em] mb-4 block"
+            className="text-[11px] uppercase tracking-[0.16em] mb-4 block font-medium"
             style={{ color: "var(--color-text-muted)" }}
           >
             What We Deliver
           </span>
           <h2
-            className="text-[var(--font-h2)] font-bold"
+            className="text-[clamp(28px,4vw,46px)] font-bold tracking-[-0.05em]"
             style={{ color: "var(--color-text-primary)" }}
           >
-            End-to-End AI Solutions
+            End-to-end AI solutions for critical decisions.
           </h2>
           <p
-            className="mt-4 max-w-2xl mx-auto text-[var(--font-body-lg)]"
+            className="mt-4 max-w-2xl mx-auto text-[18px] leading-relaxed"
             style={{ color: "var(--color-text-secondary)" }}
           >
             From strategic consulting to production deployment, our team

@@ -93,9 +93,8 @@ export function useCountUp(options: UseCountUpOptions): {
   // IntersectionObserver: trigger animation on viewport entry
   useEffect(() => {
     if (!startOnView) {
-      // If startOnView is false, start immediately
-      startAnimation();
-      return;
+      const frame = requestAnimationFrame(startAnimation);
+      return () => cancelAnimationFrame(frame);
     }
 
     const el = ref.current;

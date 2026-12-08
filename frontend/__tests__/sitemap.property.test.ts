@@ -27,9 +27,13 @@ const blogEntryArb = fc.record({
     // Ensure slugs are URL-safe and non-empty after trim
     return /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(s);
   }),
-  updated_at: fc.date({ min: new Date("2020-01-01"), max: new Date("2030-01-01") }).map(
-    (d) => d.toISOString()
-  ),
+  updated_at: fc
+    .date({
+      min: new Date("2020-01-01"),
+      max: new Date("2030-01-01"),
+      noInvalidDate: true,
+    })
+    .map((date) => date.toISOString()),
 });
 
 // Arbitrary for generating project entries with valid slugs
@@ -37,9 +41,13 @@ const projectEntryArb = fc.record({
   slug: fc.string({ minLength: 1, maxLength: 50 }).filter((s) => {
     return /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(s);
   }),
-  updated_at: fc.date({ min: new Date("2020-01-01"), max: new Date("2030-01-01") }).map(
-    (d) => d.toISOString()
-  ),
+  updated_at: fc
+    .date({
+      min: new Date("2020-01-01"),
+      max: new Date("2030-01-01"),
+      noInvalidDate: true,
+    })
+    .map((date) => date.toISOString()),
 });
 
 // Static pages that should always be present in the sitemap
@@ -49,6 +57,7 @@ const EXPECTED_STATIC_PAGES = [
   `${BASE_URL}/services`,
   `${BASE_URL}/sectors`,
   `${BASE_URL}/projects`,
+  `${BASE_URL}/research`,
   `${BASE_URL}/about`,
   `${BASE_URL}/contact`,
 ];

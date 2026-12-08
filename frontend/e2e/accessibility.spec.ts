@@ -3,6 +3,7 @@ import AxeBuilder from '@axe-core/playwright';
 
 test.describe('Accessibility - WCAG AA Compliance', () => {
   test('homepage passes axe-core WCAG AA checks', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
     await page.waitForLoadState('networkidle');
 
@@ -14,6 +15,7 @@ test.describe('Accessibility - WCAG AA Compliance', () => {
   });
 
   test('color contrast ratios meet WCAG AA for all text elements', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
     await page.waitForLoadState('networkidle');
 
@@ -108,7 +110,9 @@ test.describe('Accessibility - Touch Targets (Mobile)', () => {
     await page.waitForLoadState('networkidle');
 
     // Check visible buttons meet minimum touch target size
-    const buttons = page.locator('button:visible');
+    const buttons = page.locator(
+      'button:visible:not([aria-label="Open Next.js Dev Tools"])'
+    );
     const buttonCount = await buttons.count();
 
     for (let i = 0; i < Math.min(buttonCount, 15); i++) {
