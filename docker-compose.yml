@@ -20,7 +20,6 @@ services:
     ports:
       - "8002:8002"
     environment:
-      - API_GATEWAY_URL=http://api:8000
       - EMBEDDING_MODEL=all-MiniLM-L6-v2
       - CONFIDENCE_THRESHOLD=0.6
       - TOP_K=5

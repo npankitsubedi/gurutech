@@ -10,7 +10,7 @@ Uses mocking for sentence_transformers and chromadb to avoid heavy dependencies.
 
 import sys
 import types
-from unittest.mock import AsyncMock, MagicMock, patch
+from unittest.mock import MagicMock
 
 # Mock heavy dependencies before importing app modules
 _st_mock = types.ModuleType("sentence_transformers")
@@ -32,9 +32,8 @@ from app.schemas import ChatMessage, ChatRequest, ChatResponse
 from app.service import (
     DECLINE_MESSAGE,
     EMAIL_PROMPT,
-    HANDOFF_FAILURE_MESSAGE,
     HANDOFF_MESSAGE,
-    HANDOFF_SUCCESS_MESSAGE,
+    HANDOFF_PENDING_MESSAGE,
     INVALID_EMAIL_MESSAGE,
     INVALID_PHONE_MESSAGE,
     NAME_PROMPT,
@@ -265,95 +264,31 @@ class TestHandoffFieldCollection:
 
 
 class TestHandoffEmailSending:
-    """Tests for handoff email sending via API Gateway."""
+    """Tests for creating handoff details for API Gateway delivery."""
 
     @pytest.mark.asyncio
-    async def test_valid_email_sends_to_api_gateway(self, service, monkeypatch):
-        """Valid email should trigger API Gateway call and confirm success."""
-        monkeypatch.setattr(
-            "app.service.settings.api_gateway_url", "http://localhost:8000/"
-        )
+    async def test_valid_email_returns_handoff_payload(self, service):
+        """Valid email should return a handoff payload for the API Gateway."""
         session_id = "s1"
         service.handoff_machine.offer_handoff(session_id, "What is your pricing?")
         service.handoff_machine.accept_handoff(session_id)
         service.handoff_machine.set_name(session_id, "John Doe")
         service.handoff_machine.set_phone(session_id, "+1-555-123-4567")
 
-        # Mock httpx call
-        with patch("app.service.httpx.AsyncClient") as mock_client_class:
-            mock_client = AsyncMock()
-            mock_response = MagicMock()
-            mock_response.status_code = 200
-            mock_client.post.return_value = mock_response
-            mock_client_class.return_value.__aenter__ = AsyncMock(
-                return_value=mock_client
-            )
-            mock_client_class.return_value.__aexit__ = AsyncMock(return_value=False)
+        request = make_request("john@example.com", session_id=session_id)
+        response = await service.process_message(request)
 
-            request = make_request("john@example.com", session_id=session_id)
-            response = await service.process_message(request)
-
-        assert response.response == HANDOFF_SUCCESS_MESSAGE
+        assert response.response == HANDOFF_PENDING_MESSAGE
         assert response.handoff_active is False
         assert response.error is False
         assert service.handoff_machine.get_state(session_id) == HandoffState.NORMAL
-        assert (
-            mock_client.post.call_args.args[0]
-            == "http://localhost:8000/api/v1/contact/handoff"
-        )
-
-    @pytest.mark.asyncio
-    async def test_email_send_failure_informs_user(self, service):
-        """Failed email send should inform user and suggest contact form."""
-        session_id = "s1"
-        service.handoff_machine.offer_handoff(session_id, "What is your pricing?")
-        service.handoff_machine.accept_handoff(session_id)
-        service.handoff_machine.set_name(session_id, "John Doe")
-        service.handoff_machine.set_phone(session_id, "+1-555-123-4567")
-
-        # Mock httpx call to fail
-        with patch("app.service.httpx.AsyncClient") as mock_client_class:
-            mock_client = AsyncMock()
-            mock_response = MagicMock()
-            mock_response.status_code = 500
-            mock_response.text = "Internal Server Error"
-            mock_client.post.return_value = mock_response
-            mock_client_class.return_value.__aenter__ = AsyncMock(
-                return_value=mock_client
-            )
-            mock_client_class.return_value.__aexit__ = AsyncMock(return_value=False)
-
-            request = make_request("john@example.com", session_id=session_id)
-            response = await service.process_message(request)
-
-        assert response.response == HANDOFF_FAILURE_MESSAGE
-        assert response.handoff_active is False
-        assert response.error is True
-        assert service.handoff_machine.get_state(session_id) == HandoffState.NORMAL
-
-    @pytest.mark.asyncio
-    async def test_email_connection_error_informs_user(self, service):
-        """Connection error to API Gateway should inform user."""
-        session_id = "s1"
-        service.handoff_machine.offer_handoff(session_id, "What is your pricing?")
-        service.handoff_machine.accept_handoff(session_id)
-        service.handoff_machine.set_name(session_id, "John Doe")
-        service.handoff_machine.set_phone(session_id, "+1-555-123-4567")
-
-        # Mock httpx call to raise connection error
-        with patch("app.service.httpx.AsyncClient") as mock_client_class:
-            mock_client = AsyncMock()
-            mock_client.post.side_effect = Exception("Connection refused")
-            mock_client_class.return_value.__aenter__ = AsyncMock(
-                return_value=mock_client
-            )
-            mock_client_class.return_value.__aexit__ = AsyncMock(return_value=False)
-
-            request = make_request("john@example.com", session_id=session_id)
-            response = await service.process_message(request)
-
-        assert response.response == HANDOFF_FAILURE_MESSAGE
-        assert response.error is True
+        assert response.handoff_payload.model_dump() == {
+            "name": "John Doe",
+            "phone": "+1-555-123-4567",
+            "email": "john@example.com",
+            "original_question": "What is your pricing?",
+            "session_id": session_id,
+        }
 
 
 class TestFullHandoffFlow:
@@ -361,7 +296,7 @@ class TestFullHandoffFlow:
 
     @pytest.mark.asyncio
     async def test_complete_handoff_flow(self, service, mock_retriever):
-        """Test the full flow: low confidence → offer → accept → collect → send."""
+        """Test the full flow: low confidence → offer → accept → collect details."""
         session_id = "full-flow"
 
         # Step 1: Low confidence query triggers handoff offer
@@ -396,23 +331,15 @@ class TestFullHandoffFlow:
         )
         assert response.response == EMAIL_PROMPT
 
-        # Step 5: Provide email (with mocked API call)
-        with patch("app.service.httpx.AsyncClient") as mock_client_class:
-            mock_client = AsyncMock()
-            mock_response = MagicMock()
-            mock_response.status_code = 200
-            mock_client.post.return_value = mock_response
-            mock_client_class.return_value.__aenter__ = AsyncMock(
-                return_value=mock_client
-            )
-            mock_client_class.return_value.__aexit__ = AsyncMock(return_value=False)
+        # Step 5: Provide email and return details to the API Gateway
+        response = await service.process_message(
+            make_request("jane@smith.com", session_id=session_id)
+        )
 
-            response = await service.process_message(
-                make_request("jane@smith.com", session_id=session_id)
-            )
-
-        assert response.response == HANDOFF_SUCCESS_MESSAGE
+        assert response.response == HANDOFF_PENDING_MESSAGE
         assert response.handoff_active is False
+        assert response.handoff_payload.email == "jane@smith.com"
+        assert response.handoff_payload.original_question == "What's the meaning of life?"
 
         # Session should be back to NORMAL
         assert service.handoff_machine.get_state(session_id) == HandoffState.NORMAL

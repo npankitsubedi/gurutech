@@ -2,6 +2,8 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
+from app.schemas.contact import HandoffPayload
+
 
 class ChatMessage(BaseModel):
     role: Literal["user", "assistant"]
@@ -18,3 +20,7 @@ class ChatResponse(BaseModel):
     response: str
     handoff_active: bool = False
     error: bool = False
+
+
+class ChatbotResponse(ChatResponse):
+    handoff_payload: HandoffPayload | None = None

@@ -8,6 +8,14 @@ class ChatMessage(BaseModel):
     content: str = Field(..., min_length=1, max_length=2000)
 
 
+class HandoffPayload(BaseModel):
+    name: str = Field(..., min_length=1, max_length=100)
+    phone: str = Field(..., pattern=r"^\+?[\d\s\-\(\)]+$")
+    email: EmailStr
+    original_question: str
+    session_id: str
+
+
 class ChatRequest(BaseModel):
     message: str = Field(..., min_length=1, max_length=2000)
     session_id: str = Field(..., min_length=1)
@@ -18,14 +26,7 @@ class ChatResponse(BaseModel):
     response: str
     handoff_active: bool = False
     error: bool = False
-
-
-class HandoffPayload(BaseModel):
-    name: str = Field(..., min_length=1, max_length=100)
-    phone: str = Field(..., pattern=r"^\+?[\d\s\-\(\)]+$")
-    email: EmailStr
-    original_question: str
-    session_id: str
+    handoff_payload: HandoffPayload | None = None
 
 
 class ReindexResponse(BaseModel):

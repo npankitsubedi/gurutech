@@ -38,12 +38,12 @@ Full-stack monorepo for [Guru Technology](https://gurutechnology.com.np) — an 
 
 ```
 Browser → Frontend (3000) → API Gateway (8000) → Backend (8001)
-                                                → Chatbot (8002) → API Gateway (handoff email)
+                                                → Chatbot (8002)
 ```
 
 - The Frontend communicates exclusively with the API Gateway
 - The API Gateway proxies requests to Backend and Chatbot
-- The Chatbot calls the API Gateway for handoff emails
+- The Chatbot returns collected handoff details to the API Gateway, which sends the email
 
 ## Prerequisites
 
@@ -122,8 +122,9 @@ the repository with its project root set to the repository root; Vercel builds
 the `api/`, `backend/`, `chatbot/`, and `frontend/` services independently.
 Requests under `/api/` go to the API gateway and all other public paths go to
 the frontend. The backend and chatbot have no public routes. Vercel bindings
-connect the API gateway to backend (`BACKEND_URL`) and chatbot (`CHATBOT_URL`),
-and connect chatbot handoff requests back to the API gateway (`API_GATEWAY_URL`).
+connect the API gateway to backend (`BACKEND_URL`) and chatbot (`CHATBOT_URL`).
+The chatbot returns handoff details in its internal response; the API gateway
+sends the email, so service dependencies remain one-way.
 
 ```text
 NEXT_PUBLIC_BASE_URL=https://your-production-domain
@@ -131,9 +132,9 @@ NEXT_PUBLIC_BASE_URL=https://your-production-domain
 
 The frontend calls `/api/v1/*` on the same origin by default. Set
 `NEXT_PUBLIC_API_URL` only when intentionally using a separate API origin.
-The frontend's `API_SERVICE_URL`, API gateway's `BACKEND_URL` and
-`CHATBOT_URL`, and chatbot's `API_GATEWAY_URL` are injected by service bindings
-at runtime; do not define those variables in Vercel settings.
+The frontend's `API_SERVICE_URL` and API gateway's `BACKEND_URL` and
+`CHATBOT_URL` are injected by service bindings at runtime; do not define those
+variables in Vercel settings.
 
 Configure these values in the Vercel project for email delivery and, if needed,
 cross-origin frontend access:
@@ -238,7 +239,6 @@ All environment variables are documented in `.env.example`. Copy it to `.env` an
 
 | Variable | Description | Default |
 |----------|-------------|---------|
-| `API_GATEWAY_URL` | API Gateway URL (Vercel binding; don't configure manually) | `http://localhost:8000` locally |
 | `EMBEDDING_MODEL` | Sentence-transformers model name | `all-MiniLM-L6-v2` |
 | `CONFIDENCE_THRESHOLD` | Minimum confidence for RAG answers (0.0–1.0) | `0.6` |
 | `TOP_K` | Number of document chunks to retrieve | `5` |

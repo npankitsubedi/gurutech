@@ -25,15 +25,7 @@
     },
     "chatbot": {
       "root": "chatbot",
-      "framework": "fastapi",
-      "bindings": [
-        {
-          "type": "service",
-          "service": "api",
-          "format": "url",
-          "env": "API_GATEWAY_URL"
-        }
-      ]
+      "framework": "fastapi"
     },
     "frontend": {
       "root": "frontend",

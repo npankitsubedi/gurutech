@@ -3,7 +3,7 @@
 Tests the communication contracts between services:
 1. API Gateway → Backend proxy (full CRUD cycle for blogs)
 2. API Gateway → Chatbot proxy (chat message + handoff)
-3. Chatbot → API Gateway handoff email
+3. API contact handoff endpoint email delivery
 
 These are mock-based integration tests that verify the communication contracts
 between services without requiring all services to be running.
@@ -371,6 +371,92 @@ class TestAPIGatewayToChatbotProxy:
         assert data["handoff_active"] is True
         assert "incompetent to answer" in data["response"]
 
+    def test_chat_handoff_email_sent_and_payload_hidden(self, client):
+        """API sends completed handoffs and keeps their contact data private."""
+        chat_request = {
+            "message": "john@example.com",
+            "session_id": "session-handoff-complete",
+            "history": [],
+        }
+        handoff_payload = {
+            "name": "John Doe",
+            "phone": "+1-555-0123",
+            "email": "john@example.com",
+            "original_question": "What is quantum computing?",
+            "session_id": "session-handoff-complete",
+        }
+        chatbot_response = {
+            "response": "Your contact details are being forwarded to customer service.",
+            "handoff_active": False,
+            "error": False,
+            "handoff_payload": handoff_payload,
+        }
+        mock_response = httpx.Response(200, json=chatbot_response)
+
+        with (
+            patch(
+                "httpx.AsyncClient.request",
+                new_callable=AsyncMock,
+                return_value=mock_response,
+            ),
+            patch("app.routers.chat.send_handoff_email") as mock_send,
+        ):
+            response = client.post("/api/v1/chat/", json=chat_request)
+
+        assert response.status_code == 200
+        data = response.json()
+        assert "handoff_payload" not in data
+        assert data["error"] is False
+        assert "forwarded to the customer service team" in data["response"]
+        mock_send.assert_called_once_with(
+            name="John Doe",
+            phone="+1-555-0123",
+            email="john@example.com",
+            original_question="What is quantum computing?",
+        )
+
+    def test_chat_handoff_email_failure_is_reported_to_client(self, client):
+        """Email errors produce a clear chat response without leaking payload."""
+        from app.middleware.error_handler import APIError
+
+        chat_request = {
+            "message": "john@example.com",
+            "session_id": "session-handoff-failure",
+            "history": [],
+        }
+        chatbot_response = {
+            "response": "Your contact details are being forwarded to customer service.",
+            "handoff_active": False,
+            "error": False,
+            "handoff_payload": {
+                "name": "John Doe",
+                "phone": "+1-555-0123",
+                "email": "john@example.com",
+                "original_question": "What is quantum computing?",
+                "session_id": "session-handoff-failure",
+            },
+        }
+        mock_response = httpx.Response(200, json=chatbot_response)
+
+        with (
+            patch(
+                "httpx.AsyncClient.request",
+                new_callable=AsyncMock,
+                return_value=mock_response,
+            ),
+            patch(
+                "app.routers.chat.send_handoff_email",
+                side_effect=APIError(500, "Failed to send email"),
+            ),
+        ):
+            response = client.post("/api/v1/chat/", json=chat_request)
+
+        assert response.status_code == 200
+        data = response.json()
+        assert data["error"] is True
+        assert "unable to forward" in data["response"]
+        assert "handoff_payload" not in data
+
     def test_chatbot_unavailable_returns_503(self, client):
         """When Chatbot is unreachable, API Gateway returns 503."""
         chat_request = {
@@ -410,32 +496,19 @@ class TestAPIGatewayToChatbotProxy:
 
 
 # ============================================================
-# Test 3: Chatbot → API Gateway handoff email
+# Test 3: Contact handoff endpoint
 # ============================================================
 
 
-class TestChatbotToAPIGatewayHandoffEmail:
-    """Test that the Chatbot correctly sends handoff emails to the API Gateway.
-
-    Mocks the httpx call from the chatbot service to the API Gateway's
-    /api/v1/contact/handoff endpoint to verify the correct payload is sent.
-
-    Since the chatbot module has its own `app` package that conflicts with
-    the API's `app` package, we test this by directly invoking the handoff
-    email logic via the API Gateway's /api/v1/contact/handoff endpoint,
-    simulating what the chatbot would send.
-    """
+class TestContactHandoffEndpoint:
+    """Test validation and email delivery for the contact handoff endpoint."""
 
     @pytest.fixture
     def client(self):
         return TestClient(app)
 
     def test_handoff_email_endpoint_receives_correct_payload(self, client):
-        """POST /api/v1/contact/handoff receives and processes handoff payload from Chatbot.
-
-        This tests the receiving end of the Chatbot → API Gateway communication.
-        The chatbot sends a HandoffPayload to this endpoint after collecting user details.
-        """
+        """POST /api/v1/contact/handoff processes a valid handoff payload."""
         handoff_payload = {
             "name": "John Doe",
             "phone": "+1-555-0123",
@@ -536,14 +609,8 @@ class TestChatbotToAPIGatewayHandoffEmail:
         # Should return 500 due to email send failure
         assert response.status_code == 500
 
-    def test_chatbot_handoff_full_flow_simulation(self, client):
-        """Simulate the complete Chatbot → API Gateway handoff communication.
-
-        This test simulates the exact HTTP call the Chatbot makes to the
-        API Gateway when a handoff is complete (per Requirement 8.5).
-        """
-        # This is the exact payload structure the ChatService._send_handoff_email
-        # sends to the API Gateway
+    def test_handoff_endpoint_processes_valid_payload(self, client):
+        """Process a valid handoff payload and include its details in the email."""
         handoff_payload = {
             "name": "Alice Wong",
             "phone": "(02) 9876 5432",

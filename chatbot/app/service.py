@@ -6,7 +6,7 @@ Orchestrates the full chat flow:
 3. If confidence < threshold: offer handoff, respond with handoff message
 4. If confidence >= threshold: build prompt with chunks + history → return response
 
-Integrates handoff email sending via httpx to API Gateway /api/v1/contact/handoff.
+Returns collected handoff details to the API Gateway for email delivery.
 Uses lazy-loaded embedding model (load on first request, not at startup).
 Single-request processing only — no concurrent embedding calls.
 
@@ -14,8 +14,6 @@ Requirements: 6.1, 6.2, 6.3, 7.1, 7.6, 7.7, 7.8
 """
 
 import logging
-
-import httpx
 
 from app.config import settings
 from app.handoff.state import HandoffState, HandoffStateMachine
@@ -37,15 +35,7 @@ NAME_PROMPT = "Sure, I'd be happy to connect you. Could you please provide your 
 PHONE_PROMPT = "Thanks! Now, could you please provide your phone number?"
 EMAIL_PROMPT = "Great! Finally, could you please provide your email address?"
 
-# Responses after handoff completion
-HANDOFF_SUCCESS_MESSAGE = (
-    "Your information has been forwarded to the customer service team. "
-    "They will reach out to you soon!"
-)
-HANDOFF_FAILURE_MESSAGE = (
-    "I'm sorry, but I was unable to forward your information at this time. "
-    "Please try contacting Guru Technology directly via the website contact form."
-)
+HANDOFF_PENDING_MESSAGE = "Your contact details are being forwarded to customer service."
 
 # Decline response
 DECLINE_MESSAGE = (
@@ -285,7 +275,7 @@ class ChatService:
             message: The user's message (expected to be their email).
 
         Returns:
-            ChatResponse — confirms success or reports failure.
+            ChatResponse — includes a private payload for the API Gateway to deliver.
         """
         email = message.strip()
         if not validate_email(email):
@@ -303,69 +293,18 @@ class ChatService:
             )
             self._handoff_machine.fail_handoff(session_id)
             return ChatResponse(
-                response=HANDOFF_FAILURE_MESSAGE, handoff_active=False, error=True
+                response="I'm sorry, I couldn't collect your contact details.",
+                handoff_active=False,
+                error=True,
             )
 
-        # Send the handoff email via API Gateway
-        success = await self._send_handoff_email(payload)
-
-        if success:
-            self._handoff_machine.complete_handoff(session_id)
-            return ChatResponse(
-                response=HANDOFF_SUCCESS_MESSAGE, handoff_active=False
-            )
-        else:
-            self._handoff_machine.fail_handoff(session_id)
-            return ChatResponse(
-                response=HANDOFF_FAILURE_MESSAGE, handoff_active=False, error=True
-            )
-
-    async def _send_handoff_email(self, payload: dict) -> bool:
-        """Send handoff contact information to the API Gateway.
-
-        POSTs the HandoffPayload to /api/v1/contact/handoff on the API Gateway.
-
-        Args:
-            payload: Dictionary with name, phone, email, original_question, session_id.
-
-        Returns:
-            True if the email was sent successfully, False otherwise.
-        """
-        url = f"{settings.api_gateway_url.rstrip('/')}/api/v1/contact/handoff"
-
-        try:
-            # Validate payload structure
-            handoff_payload = HandoffPayload(**payload)
-
-            async with httpx.AsyncClient(timeout=30.0) as client:
-                response = await client.post(
-                    url,
-                    json=handoff_payload.model_dump(),
-                )
-
-            if response.status_code == 200:
-                logger.info(
-                    "Handoff email sent successfully for session %s",
-                    payload.get("session_id"),
-                )
-                return True
-            else:
-                logger.error(
-                    "Handoff email failed with status %d: %s",
-                    response.status_code,
-                    response.text,
-                )
-                return False
-
-        except httpx.TimeoutException:
-            logger.error("Timeout sending handoff email to API Gateway")
-            return False
-        except httpx.ConnectError:
-            logger.error("Could not connect to API Gateway at %s", url)
-            return False
-        except Exception as e:
-            logger.error("Unexpected error sending handoff email: %s", str(e))
-            return False
+        handoff_payload = HandoffPayload(**payload)
+        self._handoff_machine.complete_handoff(session_id)
+        return ChatResponse(
+            response=HANDOFF_PENDING_MESSAGE,
+            handoff_active=False,
+            handoff_payload=handoff_payload,
+        )
 
     @staticmethod
     def _is_acceptance(message: str) -> bool:
