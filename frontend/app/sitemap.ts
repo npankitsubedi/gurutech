@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
-import { apiGet } from "@/lib/api-client";
 import { BASE_URL } from "@/lib/metadata";
+
+export const dynamic = "force-dynamic";
 
 interface BlogEntry {
   slug: string;
@@ -14,20 +15,28 @@ interface ProjectEntry {
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = BASE_URL;
+  const apiBaseUrl =
+    process.env.API_SERVICE_URL || process.env.NEXT_PUBLIC_API_URL;
 
   // Fetch published blogs and projects from the API Gateway
   let blogs: BlogEntry[] = [];
   let projects: ProjectEntry[] = [];
 
   try {
-    blogs = await apiGet<BlogEntry[]>("/api/v1/blogs");
+    if (!apiBaseUrl) throw new Error("API service URL is not configured");
+    const response = await fetch(new URL("/api/v1/blogs", apiBaseUrl));
+    if (!response.ok) throw new Error(`Blog sitemap request failed: ${response.status}`);
+    blogs = await response.json();
   } catch {
     // If API is unavailable, proceed with static pages only
     blogs = [];
   }
 
   try {
-    projects = await apiGet<ProjectEntry[]>("/api/v1/projects");
+    if (!apiBaseUrl) throw new Error("API service URL is not configured");
+    const response = await fetch(new URL("/api/v1/projects", apiBaseUrl));
+    if (!response.ok) throw new Error(`Project sitemap request failed: ${response.status}`);
+    projects = await response.json();
   } catch {
     // If API is unavailable, proceed with static pages only
     projects = [];

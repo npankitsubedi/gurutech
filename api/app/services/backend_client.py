@@ -25,7 +25,7 @@ class BackendClient:
         try:
             async with httpx.AsyncClient(timeout=DEFAULT_TIMEOUT) as client:
                 response = await client.request(
-                    method, f"{self.base_url}{path}", **kwargs
+                    method, f"{self.base_url.rstrip('/')}{path}", **kwargs
                 )
         except (httpx.ConnectError, httpx.ConnectTimeout):
             raise HTTPException(

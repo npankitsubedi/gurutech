@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from "vitest";
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import * as fc from "fast-check";
 
 /**
@@ -10,16 +10,8 @@ import * as fc from "fast-check";
  * and every project slug, in addition to all static page URLs.
  */
 
-// Mock the api-client module before importing sitemap
-vi.mock("@/lib/api-client", () => ({
-  apiGet: vi.fn(),
-}));
-
-import { apiGet } from "@/lib/api-client";
 import sitemap from "@/app/sitemap";
 import { BASE_URL } from "@/lib/metadata";
-
-const mockedApiGet = vi.mocked(apiGet);
 
 // Arbitrary for generating blog entries with valid slugs
 const blogEntryArb = fc.record({
@@ -65,6 +57,13 @@ const EXPECTED_STATIC_PAGES = [
 describe("Property 1: Sitemap Completeness", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    vi.stubEnv("API_SERVICE_URL", "https://api.example.test");
+    vi.stubGlobal("fetch", vi.fn());
+  });
+
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
   });
 
   it("sitemap contains URL for every blog slug, project slug, and all static pages", async () => {
@@ -81,11 +80,13 @@ describe("Property 1: Sitemap Completeness", () => {
             (p, i, arr) => arr.findIndex((x) => x.slug === p.slug) === i
           );
 
-          // Mock API responses
-          mockedApiGet.mockImplementation(async (path: string) => {
-            if (path === "/api/v1/blogs") return uniqueBlogs;
-            if (path === "/api/v1/projects") return uniqueProjects;
-            return [];
+          vi.mocked(fetch).mockImplementation(async (input) => {
+            const path = new URL(input.toString()).pathname;
+            const data = path === "/api/v1/blogs" ? uniqueBlogs : uniqueProjects;
+            return new Response(JSON.stringify(data), {
+              status: 200,
+              headers: { "Content-Type": "application/json" },
+            });
           });
 
           // Call sitemap function

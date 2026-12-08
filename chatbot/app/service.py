@@ -331,7 +331,7 @@ class ChatService:
         Returns:
             True if the email was sent successfully, False otherwise.
         """
-        url = f"{settings.api_gateway_url}/api/v1/contact/handoff"
+        url = f"{settings.api_gateway_url.rstrip('/')}/api/v1/contact/handoff"
 
         try:
             # Validate payload structure

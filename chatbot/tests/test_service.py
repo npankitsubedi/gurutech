@@ -268,8 +268,11 @@ class TestHandoffEmailSending:
     """Tests for handoff email sending via API Gateway."""
 
     @pytest.mark.asyncio
-    async def test_valid_email_sends_to_api_gateway(self, service):
+    async def test_valid_email_sends_to_api_gateway(self, service, monkeypatch):
         """Valid email should trigger API Gateway call and confirm success."""
+        monkeypatch.setattr(
+            "app.service.settings.api_gateway_url", "http://localhost:8000/"
+        )
         session_id = "s1"
         service.handoff_machine.offer_handoff(session_id, "What is your pricing?")
         service.handoff_machine.accept_handoff(session_id)
@@ -294,6 +297,10 @@ class TestHandoffEmailSending:
         assert response.handoff_active is False
         assert response.error is False
         assert service.handoff_machine.get_state(session_id) == HandoffState.NORMAL
+        assert (
+            mock_client.post.call_args.args[0]
+            == "http://localhost:8000/api/v1/contact/handoff"
+        )
 
     @pytest.mark.asyncio
     async def test_email_send_failure_informs_user(self, service):

@@ -117,23 +117,30 @@ Services become available at:
 
 ## Vercel deployment
 
-The repository includes Vercel entrypoints for all three FastAPI services. Create
-three Vercel projects with their **Root Directory** set to `api/`, `backend/`,
-and `chatbot/`, respectively, and deploy the `frontend/` directory as a
-fourth project. The frontend project should have:
+The root `vercel.json` configures one Vercel project with four services. Import
+the repository with its project root set to the repository root; Vercel builds
+the `api/`, `backend/`, `chatbot/`, and `frontend/` services independently.
+Requests under `/api/` go to the API gateway and all other public paths go to
+the frontend. The backend and chatbot have no public routes. Vercel bindings
+connect the API gateway to backend (`BACKEND_URL`) and chatbot (`CHATBOT_URL`),
+and connect chatbot handoff requests back to the API gateway (`API_GATEWAY_URL`).
 
 ```text
 NEXT_PUBLIC_BASE_URL=https://your-production-domain
-NEXT_PUBLIC_API_URL=https://your-api-gateway-domain
 ```
 
-The API gateway project should have:
+The frontend calls `/api/v1/*` on the same origin by default. Set
+`NEXT_PUBLIC_API_URL` only when intentionally using a separate API origin.
+The frontend's `API_SERVICE_URL`, API gateway's `BACKEND_URL` and
+`CHATBOT_URL`, and chatbot's `API_GATEWAY_URL` are injected by service bindings
+at runtime; do not define those variables in Vercel settings.
+
+Configure these values in the Vercel project for email delivery and, if needed,
+cross-origin frontend access:
 
 ```text
 FRONTEND_ORIGIN=https://your-production-domain
 FRONTEND_ORIGINS=https://your-preview-domain.vercel.app
-BACKEND_URL=https://your-backend-domain
-CHATBOT_URL=https://your-chatbot-domain
 SMTP_HOST=smtp.example.com
 SMTP_PORT=587
 SMTP_USERNAME=...
@@ -143,17 +150,14 @@ SMTP_CUSTOMER_SERVICE_EMAIL=...
 ```
 
 SMTP credentials are read only from Vercel environment variables and must not
-be committed to the repository. Configure them separately for Preview and
+be committed to the repository. Configure them for the required Preview and
 Production environments.
 
-The `api/` gateway is stateless and is suitable for Vercel serverless
-functions. The `backend/` and `chatbot/` entrypoints are included for
-compatibility, but production deployments should use a persistent service for
-them: the content service needs durable database/file storage, while the
-chatbot needs durable ChromaDB storage and enough memory for the embedding
-model. If they are deployed on Vercel, use an external database/object store
-and vector store and treat the local filesystem and in-memory handoff state as
-ephemeral.
+The `api/` gateway is stateless and suitable for Vercel serverless functions.
+The content service needs durable database/file storage, while the chatbot
+needs durable ChromaDB storage and enough memory for the embedding model. If
+using Vercel for all services, use external database/object and vector stores;
+treat local filesystems and in-memory handoff state as ephemeral.
 
 ### Option 2: Dev script (all services at once)
 
@@ -207,15 +211,16 @@ All environment variables are documented in `.env.example`. Copy it to `.env` an
 | Variable | Description | Default |
 |----------|-------------|---------|
 | `NEXT_PUBLIC_BASE_URL` | Public base URL of the site (used for sitemap, OG tags) | `http://localhost:3000` |
-| `NEXT_PUBLIC_API_URL` | URL of the API Gateway (used by browser requests) | `http://localhost:8000` |
+| `NEXT_PUBLIC_API_URL` | Optional API origin; defaults to same-origin `/api/v1/*` routing | Same origin |
+| `API_SERVICE_URL` | API service URL used by the runtime sitemap (Vercel binding; don't configure manually) | Injected by Vercel |
 
 ### API Gateway
 
 | Variable | Description | Default |
 |----------|-------------|---------|
 | `FRONTEND_ORIGIN` | Allowed CORS origin (the frontend URL) | `http://localhost:3000` |
-| `BACKEND_URL` | Internal URL of the Backend service | `http://localhost:8001` |
-| `CHATBOT_URL` | Internal URL of the Chatbot service | `http://localhost:8002` |
+| `BACKEND_URL` | Backend service URL (Vercel binding; don't configure manually) | `http://localhost:8001` locally |
+| `CHATBOT_URL` | Chatbot service URL (Vercel binding; don't configure manually) | `http://localhost:8002` locally |
 | `SMTP_HOST` | SMTP server hostname | `smtp.gmail.com` |
 | `SMTP_PORT` | SMTP server port (587 for TLS) | `587` |
 | `SMTP_USERNAME` | SMTP authentication username | — |
@@ -233,7 +238,7 @@ All environment variables are documented in `.env.example`. Copy it to `.env` an
 
 | Variable | Description | Default |
 |----------|-------------|---------|
-| `API_GATEWAY_URL` | URL of the API Gateway (for handoff email calls) | `http://localhost:8000` |
+| `API_GATEWAY_URL` | API Gateway URL (Vercel binding; don't configure manually) | `http://localhost:8000` locally |
 | `EMBEDDING_MODEL` | Sentence-transformers model name | `all-MiniLM-L6-v2` |
 | `CONFIDENCE_THRESHOLD` | Minimum confidence for RAG answers (0.0–1.0) | `0.6` |
 | `TOP_K` | Number of document chunks to retrieve | `5` |

@@ -21,7 +21,6 @@ services:
       - "8002:8002"
     environment:
       - API_GATEWAY_URL=http://api:8000
-      - BACKEND_URL=http://backend:8001
       - EMBEDDING_MODEL=all-MiniLM-L6-v2
       - CONFIDENCE_THRESHOLD=0.6
       - TOP_K=5
@@ -71,6 +70,7 @@ services:
       - "3000:3000"
     environment:
       - NEXT_PUBLIC_API_URL=http://localhost:8000
+      - API_SERVICE_URL=http://api:8000
     depends_on:
       - api
     networks:

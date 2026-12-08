@@ -7,7 +7,7 @@ interface ChatMessage {
   content: string;
 }
 
-const API_BASE = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000').replace(/\/$/, '');
+const API_BASE = (process.env.NEXT_PUBLIC_API_URL || '').replace(/\/$/, '');
 const SESSION_STORAGE_KEY = 'guru-tech-chat-session';
 
 function getSessionId(): string {

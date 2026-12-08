@@ -312,6 +312,21 @@ async def test_base_url_from_config(client):
     assert client.base_url == "http://localhost:8001"
 
 
+@pytest.mark.asyncio
+async def test_binding_url_trailing_slash_does_not_duplicate_path(client):
+    client.base_url += "/"
+    mock_response = httpx.Response(200, json=[])
+
+    with patch(
+        "httpx.AsyncClient.request",
+        new_callable=AsyncMock,
+        return_value=mock_response,
+    ) as mock_req:
+        await client.get("/reviews/")
+
+    assert mock_req.call_args[0][1] == "http://localhost:8001/reviews/"
+
+
 # --- HTTP method helpers ---
 
 

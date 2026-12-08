@@ -12,7 +12,7 @@ class ChatbotClient:
         try:
             async with httpx.AsyncClient(timeout=30.0) as client:
                 response = await client.request(
-                    method, f"{self.base_url}{path}", **kwargs
+                    method, f"{self.base_url.rstrip('/')}{path}", **kwargs
                 )
                 if 400 <= response.status_code < 500:
                     # Forward 4xx errors as-is

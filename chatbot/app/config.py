@@ -15,7 +15,6 @@ class Settings(BaseSettings):
     # Service configuration
     chatbot_port: int = 8002
     api_gateway_url: str = "http://localhost:8000"
-    backend_url: str = "http://localhost:8001"
     admin_reindex_token: str = ""
 
     # ChromaDB storage

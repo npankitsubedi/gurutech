@@ -28,6 +28,24 @@ async def test_send_message_success(client):
 
 
 @pytest.mark.asyncio
+async def test_binding_url_trailing_slash_does_not_duplicate_path(client):
+    client.base_url += "/"
+    mock_response = httpx.Response(
+        200,
+        json={"response": "Hello!", "handoff_active": False, "error": False},
+    )
+
+    with patch(
+        "httpx.AsyncClient.request",
+        new_callable=AsyncMock,
+        return_value=mock_response,
+    ) as mock_req:
+        await client.send_message("Hi", "session-123")
+
+    assert mock_req.call_args[0][1] == "http://localhost:8002/chat"
+
+
+@pytest.mark.asyncio
 async def test_send_message_with_history(client):
     """Chat message with conversation history forwards all fields."""
     history = [
