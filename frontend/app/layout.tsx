@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     title: "Guru Technology | AI Solutions & Services",
     description:
       "End-to-end AI consulting, custom development, and training solutions for government, agriculture, healthcare, and enterprise sectors.",
-    images: [{ url: "/guru-logo.png", width: 1200, height: 630 }],
+    images: [{ url: "/guru-logo.png", width: 328, height: 135 }],
   },
   twitter: {
     card: "summary_large_image",

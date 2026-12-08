@@ -20,7 +20,7 @@ export default function ContactPage() {
       <section className="px-4 py-16 sm:px-6 lg:px-8" style={{ background: "#FFFFFF" }}>
         <div className="mx-auto grid max-w-[1200px] gap-6 lg:grid-cols-[0.8fr_1.2fr]">
           <div
-            className="rounded-[8px] border p-6 sm:p-8"
+            className="rounded-2xl border p-6 sm:p-8"
             style={{
               borderColor: "var(--color-border)",
               background: "linear-gradient(135deg, #0B2E4F 0%, #153E66 58%, #B71D37 100%)",
@@ -30,7 +30,7 @@ export default function ContactPage() {
             <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/60">
               Direct line
             </p>
-            <h2 className="mt-4 text-3xl font-semibold text-white">
+            <h2 className="mt-4 text-3xl font-medium text-white">
               Start the conversation.
             </h2>
             <div className="mt-8 space-y-4">

@@ -21,7 +21,7 @@ export default function SectorsPage() {
           {sectors.map((sector) => (
             <article
               key={sector.id}
-              className="rounded-[8px] border p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-hover)]"
+              className="rounded-2xl border p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-hover)]"
               style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-surface-1)" }}
             >
               <div className="flex items-center justify-between gap-3">
@@ -38,7 +38,7 @@ export default function SectorsPage() {
                   {sector.projects.length || "New"} projects
                 </span>
               </div>
-              <h2 className="mt-5 text-xl font-semibold leading-tight" style={{ color: "var(--color-text-primary)" }}>
+              <h2 className="mt-5 text-xl font-medium leading-tight" style={{ color: "var(--color-text-primary)" }}>
                 {sector.name}
               </h2>
               <p className="mt-3 text-sm leading-relaxed" style={{ color: "var(--color-text-secondary)" }}>

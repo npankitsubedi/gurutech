@@ -90,13 +90,13 @@ export function TechnologySection() {
             Our Technology Stack
           </span>
           <h2
-            className="text-[clamp(28px,4vw,46px)] font-bold leading-tight"
+            className="text-[clamp(28px,3.2vw,40px)] font-medium leading-tight"
             style={{ color: "var(--color-text-primary)" }}
           >
             End-to-End AI Pipeline
           </h2>
           <p
-            className="mt-4 max-w-2xl mx-auto text-[18px] leading-relaxed"
+            className="mt-4 max-w-2xl mx-auto text-[16px] leading-[1.75]"
             style={{ color: "var(--color-text-secondary)" }}
           >
             A disciplined path from raw data to monitored, production-ready systems—designed for reliability, transparency, and measurable outcomes.

@@ -22,7 +22,7 @@ export default function ProjectsListingPage() {
             {caseStudies.map((study) => (
               <article
                 key={study.id}
-                className="rounded-[8px] border p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-hover)]"
+                className="rounded-2xl border p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-hover)]"
                 style={{
                   borderColor: "var(--color-border)",
                   background: "linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%)",
@@ -42,7 +42,7 @@ export default function ProjectsListingPage() {
                     {study.status}
                   </span>
                 </div>
-                <h2 className="mt-4 text-2xl font-semibold leading-tight" style={{ color: "var(--color-text-primary)" }}>
+                <h2 className="mt-4 text-2xl font-medium leading-tight" style={{ color: "var(--color-text-primary)" }}>
                   {study.client}
                 </h2>
                 <p className="mt-1 text-sm font-medium" style={{ color: "var(--color-text-muted)" }}>

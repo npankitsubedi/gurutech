@@ -64,7 +64,7 @@ export function TrustSection() {
           <motion.div variants={itemVariants} className="flex flex-col gap-4 mb-12">
             <SectionLabel text="TRUST & PARTNERSHIPS" />
             <h2
-              className="text-[clamp(28px,4vw,44px)] font-bold leading-tight"
+              className="text-[clamp(28px,3.2vw,40px)] font-medium leading-tight"
               style={{ color: "var(--color-text-primary)" }}
             >
               Trusted by Leading Organizations

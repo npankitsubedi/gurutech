@@ -39,11 +39,11 @@ export default function HomePage() {
                 <p className="text-[11px] font-semibold uppercase tracking-[0.16em]" style={{ color: "var(--color-red)" }}>
                   Built for meaningful progress
                 </p>
-                <h2 className="mt-3 text-[clamp(28px,4vw,48px)] font-bold leading-tight" style={{ color: "var(--color-text-primary)" }}>
+                <h2 className="mt-3 text-[clamp(28px,3.6vw,42px)] font-medium leading-tight" style={{ color: "var(--color-text-primary)" }}>
                   Intelligent technology. Measurable impact.
                 </h2>
               </div>
-              <p className="text-[18px] leading-relaxed" style={{ color: "var(--color-text-secondary)" }}>
+              <p className="text-[16px] leading-[1.75]" style={{ color: "var(--color-text-secondary)" }}>
                 From strategy to deployment, we bring research, engineering, and practical experience together to solve the challenges that matter.
               </p>
             </div>

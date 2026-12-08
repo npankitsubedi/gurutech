@@ -63,7 +63,7 @@ export function AboutSection() {
           {/* Section heading */}
           <motion.h2
             variants={itemVariants}
-            className="text-h2 font-bold mb-12"
+            className="text-h2 font-medium mb-12"
             style={{ color: "var(--color-text-primary)" }}
           >
             About Us
@@ -197,7 +197,7 @@ export function AboutSection() {
                 }}
               >
                 <span
-                  className="text-3xl sm:text-4xl font-bold"
+                  className="text-3xl sm:text-4xl font-medium"
                   style={{ color: "var(--color-cyan)" }}
                 >
                   {metric.value}

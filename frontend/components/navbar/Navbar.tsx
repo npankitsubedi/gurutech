@@ -144,10 +144,10 @@ export function Navbar() {
           {/* Logo + Company Name — links to page top */}
           <Link
             href="/"
-            className="flex max-w-[220px] items-center gap-3 min-h-[44px] min-w-[44px] overflow-hidden"
+            className="flex max-w-[240px] items-center gap-3 min-h-[44px] min-w-[44px]"
             aria-label="Guru Technology — go to top of page"
           >
-            <BrandWordmark size="md" />
+            <BrandWordmark size="md" priority />
           </Link>
 
           {/* Desktop Navigation Links — visible on lg+ (≥1024px) */}

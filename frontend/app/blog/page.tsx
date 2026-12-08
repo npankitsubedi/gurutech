@@ -36,13 +36,13 @@ export default function BlogListingPage() {
             {insightTracks.map((track) => (
               <article
                 key={track.title}
-                className="rounded-[8px] border p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-hover)]"
+                className="rounded-2xl border p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-hover)]"
                 style={{ borderColor: "var(--color-border)", background: "linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%)" }}
               >
                 <p className="text-[11px] font-semibold uppercase tracking-[0.16em]" style={{ color: "var(--color-red)" }}>
                   Editorial track
                 </p>
-                <h2 className="mt-4 text-2xl font-semibold" style={{ color: "var(--color-text-primary)" }}>
+                <h2 className="mt-4 text-2xl font-medium" style={{ color: "var(--color-text-primary)" }}>
                   {track.title}
                 </h2>
                 <p className="mt-3 text-sm leading-relaxed" style={{ color: "var(--color-text-secondary)" }}>
@@ -52,7 +52,7 @@ export default function BlogListingPage() {
             ))}
           </div>
           <div
-            className="mt-8 rounded-[8px] border p-6"
+            className="mt-8 rounded-2xl border p-6"
             style={{ borderColor: "var(--color-border)", backgroundColor: "rgba(11,46,79,0.04)" }}
           >
             <p className="text-sm font-semibold" style={{ color: "var(--color-blue)" }}>

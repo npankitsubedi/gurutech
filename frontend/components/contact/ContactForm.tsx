@@ -46,7 +46,7 @@ export function ContactForm() {
         <p className="text-[11px] font-semibold uppercase tracking-[0.16em]" style={{ color: "var(--color-red)" }}>
           Send a brief
         </p>
-        <h2 className="mt-3 text-3xl font-semibold" style={{ color: "var(--color-text-primary)" }}>
+        <h2 className="mt-3 text-3xl font-medium" style={{ color: "var(--color-text-primary)" }}>
           Put the problem on the table.
         </h2>
       </div>

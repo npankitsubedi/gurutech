@@ -89,9 +89,11 @@ describe("Navbar", () => {
     expect(document.body.style.overflow).toBe("");
   });
 
-  it("renders GURU and TECHNOLOGY logo text", () => {
+  it("serves the brand logo directly from the public asset path", () => {
     render(<Navbar />);
-    expect(screen.getByText("GURU")).toBeInTheDocument();
-    expect(screen.getByText("TECHNOLOGY")).toBeInTheDocument();
+    const logo = screen.getByRole("img", { name: "Guru Technology" });
+    expect(logo).toHaveAttribute("src", "/guru-logo.png");
+    expect(logo).toHaveAttribute("width", "328");
+    expect(logo).toHaveAttribute("height", "135");
   });
 });

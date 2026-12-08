@@ -59,7 +59,7 @@ export function ResearchSection({ limit, compact = false }: ResearchSectionProps
           </motion.h2>
           <motion.h3
             variants={itemVariants}
-            className="text-[clamp(28px,4vw,46px)] font-bold leading-tight"
+            className="text-[clamp(28px,3.2vw,40px)] font-medium leading-tight"
             style={{ color: "var(--color-text-primary)" }}
           >
             Research that turns difficult signals into useful decisions
@@ -67,7 +67,7 @@ export function ResearchSection({ limit, compact = false }: ResearchSectionProps
           {!compact && (
             <motion.p
               variants={itemVariants}
-              className="mt-5 max-w-2xl text-[17px] leading-relaxed"
+              className="mt-5 max-w-2xl text-base leading-[1.75]"
               style={{ color: "var(--color-text-secondary)" }}
             >
               Selected peer-reviewed work from Guru Technology&apos;s research community, spanning multimodal AI, signal processing, climate intelligence, and bioinformatics.

@@ -80,14 +80,14 @@ export function HeroSection() {
             </motion.div>
             <motion.h1
               variants={itemVariants}
-              className="max-w-[980px] text-[clamp(42px,6.6vw,78px)] font-semibold leading-[0.98] tracking-[-0.055em]"
+              className="max-w-[980px] text-[clamp(38px,5.4vw,68px)] font-medium leading-[1.03] tracking-[-0.04em]"
               style={{ color: "var(--color-text-primary)" }}
             >
               Guru Technology. Built for what&apos;s next.
             </motion.h1>
             <motion.p
               variants={itemVariants}
-              className="max-w-[720px] text-[18px] leading-relaxed sm:text-[20px]"
+              className="max-w-[720px] text-[16px] leading-[1.75] sm:text-[18px]"
               style={{ color: "var(--color-text-secondary)" }}
             >
               {subheadline}

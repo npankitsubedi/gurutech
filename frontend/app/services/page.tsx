@@ -21,7 +21,7 @@ export default function ServicesPage() {
           {services.map((service) => (
             <article
               key={service.id}
-              className="rounded-[8px] border p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-hover)]"
+              className="rounded-2xl border p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-hover)]"
               style={{
                 borderColor: "var(--color-border)",
                 background: "linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%)",
@@ -30,7 +30,7 @@ export default function ServicesPage() {
               <p className="text-[11px] font-semibold uppercase tracking-[0.16em]" style={{ color: "var(--color-red)" }}>
                 {service.icon.replace(/([A-Z])/g, " $1").trim()}
               </p>
-              <h2 className="mt-4 text-2xl font-semibold leading-tight" style={{ color: "var(--color-text-primary)" }}>
+              <h2 className="mt-4 text-2xl font-medium leading-tight" style={{ color: "var(--color-text-primary)" }}>
                 {service.title}
               </h2>
               <p className="mt-3 text-sm leading-relaxed" style={{ color: "var(--color-text-secondary)" }}>

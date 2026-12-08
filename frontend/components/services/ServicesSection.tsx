@@ -56,13 +56,13 @@ export function ServicesSection() {
             What We Deliver
           </span>
           <h2
-            className="text-[clamp(28px,4vw,46px)] font-bold tracking-[-0.05em]"
+            className="text-[clamp(28px,3.2vw,40px)] font-medium tracking-[-0.035em]"
             style={{ color: "var(--color-text-primary)" }}
           >
             End-to-end AI solutions for critical decisions.
           </h2>
           <p
-            className="mt-4 max-w-2xl mx-auto text-[18px] leading-relaxed"
+            className="mt-4 max-w-2xl mx-auto text-[16px] leading-[1.75]"
             style={{ color: "var(--color-text-secondary)" }}
           >
             From strategic consulting to production deployment, our team

@@ -16,7 +16,7 @@ export function PageShell({ eyebrow, title, intro, children }: PageShellProps) {
       <Navbar />
       <main id="main-content">
         <section
-          className="relative overflow-hidden px-4 pb-16 pt-32 sm:px-6 lg:px-8 lg:pb-20"
+          className="relative overflow-hidden px-4 pb-14 pt-32 sm:px-6 lg:px-8 lg:pb-18"
           style={{ background: "linear-gradient(180deg, #F5F7FA 0%, #FFFFFF 100%)" }}
         >
           <div
@@ -33,13 +33,13 @@ export function PageShell({ eyebrow, title, intro, children }: PageShellProps) {
             </p>
             <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
               <h1
-                className="max-w-3xl text-[clamp(38px,6vw,76px)] font-bold leading-[0.96]"
+                className="max-w-3xl text-[clamp(36px,4.7vw,60px)] font-medium leading-[1.04] tracking-[-0.035em]"
                 style={{ color: "var(--color-text-primary)" }}
               >
                 {title}
               </h1>
               <p
-                className="max-w-2xl text-[18px] leading-relaxed lg:justify-self-end"
+                className="max-w-2xl text-[16px] leading-[1.75] sm:text-[17px] lg:justify-self-end"
                 style={{ color: "var(--color-text-secondary)" }}
               >
                 {intro}
@@ -53,7 +53,7 @@ export function PageShell({ eyebrow, title, intro, children }: PageShellProps) {
           style={{ background: "#FFFFFF" }}
         >
           <div
-            className="mx-auto flex max-w-[1200px] flex-col gap-6 rounded-[8px] border p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between"
+            className="mx-auto flex max-w-[1200px] flex-col gap-6 rounded-2xl border p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between"
             style={{
               borderColor: "var(--color-border)",
               background: "linear-gradient(135deg, #0B2E4F 0%, #153E66 58%, #B71D37 100%)",
@@ -64,7 +64,7 @@ export function PageShell({ eyebrow, title, intro, children }: PageShellProps) {
               <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-white/60">
                 Start here
               </p>
-              <h2 className="mt-2 text-[clamp(24px,3vw,40px)] font-semibold leading-tight text-white">
+              <h2 className="mt-2 text-[clamp(22px,2.7vw,34px)] font-medium leading-tight text-white">
                 Let&apos;s turn your challenge into a dependable system.
               </h2>
             </div>

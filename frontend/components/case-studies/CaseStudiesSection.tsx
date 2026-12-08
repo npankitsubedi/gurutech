@@ -56,7 +56,7 @@ export function CaseStudiesSection() {
         >
           <SectionLabel text="Case Studies" />
           <h2
-            className="mt-3 text-[var(--font-h2)] font-bold leading-tight"
+            className="mt-3 text-[var(--font-h2)] font-medium leading-tight"
             style={{ color: "var(--color-text-primary)" }}
           >
             Proven Results Across Sectors
